@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hypatia</title>
+<meta name="claude:search" content="Hypatia est un carnet de révisions scientifiques au style dark academia : chapitres, méthode des J, planning, chrono, exercices générés à partir d’un cours, journal, foi, sport et lecture.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#172646;--card:#cfbd9c;--ink:#eadfc4;--mut:#bcae94;--red:#a58a5b;--brass:#a8895a;--line:#8a7660;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse 90% 55% at 15% 0,#2c437466,transparent 70%) var(--bg);color:var(--ink);font:18px/1.6 'EB Garamond',Georgia,serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1,h2,h3,q,#clock{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15}h1,h2{font-family:Cinzel,'Cormorant Garamond',serif;letter-spacing:.06em}h1{font-size:3.6rem;margin:.2em 0;text-align:center}h2{font-size:2.1rem;border-bottom:1px solid var(--line);padding-bottom:6px}h3{font-size:1.45rem;margin:.2em 0 .5em}
+header p{text-align:center;margin:0 0 16px;color:var(--brass);font-style:italic}
+nav{display:flex;overflow-x:auto;gap:2px;border-block:1px solid var(--line)}nav button{background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;color:var(--mut);padding:10px}nav button.on{background:none;color:var(--ink);border-bottom-color:var(--brass)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:1px;padding:6px 11px;max-width:100%}
+button{cursor:pointer}button.on,button.go{background:#22365f;border-color:#4a68a8;color:#f0e9d8}
+textarea{width:100%;min-height:110px}input[type=checkbox]{accent-color:#7b343c;width:18px;height:18px}
+.box{background:#161311e6;border:1px solid var(--line);padding:18px;margin:16px 0}.arch{text-align:center;padding:32px 18px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row>.g{flex:1;min-width:150px}
+.done{text-decoration:line-through;color:var(--mut)}small{color:var(--mut)}q{font-style:italic;font-size:1.7rem}
+progress{width:100%;accent-color:var(--brass)}#clock{font-size:6rem;text-align:center;font-variant-numeric:lining-nums tabular-nums}.pre{white-space:pre-wrap}
+.bars{display:flex;gap:4px;align-items:flex-end;height:70px}.bars i{flex:1;background:var(--brass);min-height:2px}
+img{display:block;max-width:100%;filter:brightness(.95)}
+#banner img{width:100%;height:300px;object-fit:cover;object-position:50% 55%;margin-bottom:16px}
+.grid{columns:2;column-gap:8px}.grid div{break-inside:avoid;margin-bottom:8px}
+#door{position:fixed;inset:0;z-index:20;background:#090706;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;overflow:auto}#door>*{position:relative;text-shadow:0 2px 12px #000}#door>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6)}
+#banner img{height:auto;aspect-ratio:4/3}img[src*=faculte]{object-position:50% 40%}img[src*=livres]{object-position:50% 60%}img[src*=bureau]{object-position:50% 55%}img[src*=enseigne]{object-position:50% 62%!important}img[src*=echecs]{object-position:50% 45%}
+.grid{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid div{margin:0}.grid img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}.grid img[src*=philomath]{object-fit:contain;background:#000}.grid .wide{grid-column:1/-1}.grid .wide img{aspect-ratio:16/9}
+.roman p{text-align:justify;hyphens:auto}
+main{border-inline:1px solid #a8895a55;outline:1px solid #a8895a33;outline-offset:5px}
+header p::after,h2::after{content:'☙ ✦ ❧';display:block;text-align:center;color:var(--brass);font-size:1rem;letter-spacing:.6em;font-style:normal}h2{text-align:center;border-bottom:3px double var(--brass)}h2+p{text-align:center;font-style:italic}
+nav{border-block:3px double var(--brass)}
+.box{--ink:#2d2318;--mut:#665541;--line:#9d8765;--card:#d6c4a0;--brass:#80602f;color:var(--ink);position:relative;background:radial-gradient(ellipse at center,#eadfc3 45%,#cbb68f) ;border:1px solid #6f5a3c;box-shadow:inset 0 0 0 5px #e3d5b4,inset 0 0 0 6px #8d744c,0 8px 22px #0007;padding:26px 22px 22px;margin:24px 0}
+.box:nth-of-type(3n+2){background:radial-gradient(ellipse at center,#d9cbb4 45%,#b6a58c)}
+.box::before{content:'❦';position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#5a4633;color:#ecdfc0;border:1px solid #c6a873}
+.box h3{text-align:center}
+#banner img,.grid img{border:7px solid #d8c9a8;outline:1px solid #a8895a;box-shadow:0 8px 20px #0008}#banner img{outline-offset:4px}
+.roman h3{font-style:italic;border-bottom:1px solid var(--line);padding-bottom:6px}.roman h3+p::first-letter{float:left;font:600 3.4rem/1 Cinzel,serif;padding:2px 8px 0 0;color:#22365f}
+.box.cal{padding:24px 12px 16px}.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:10px 0;text-align:center}
+.month button{display:flex;flex-direction:column;align-items:center;min-height:58px;padding:2px 0;background:#eadfc3aa;line-height:1.2;position:relative}.month button.on{background:#22365f}.month button.now{border:2px solid #7a3b34}
+.month em{font-size:.68rem;font-style:italic;white-space:nowrap;overflow:hidden;max-width:100%}.month em.ex{background:#7a3b34;color:#f3e6c4;padding:0 2px}.month i{font-size:.7rem;font-style:normal}
+details{margin:10px 0}summary{cursor:pointer;display:flex;justify-content:space-between;font:600 1.1rem Cinzel,serif;border-bottom:1px solid var(--line);padding:6px 2px}summary::before{content:'▾';margin-right:8px}details:not([open]) summary::before{content:'▸'}summary small{margin-left:auto}
+.tl{display:grid;grid-template-columns:52px 1fr 24px;gap:10px;align-items:center;margin:8px 0;line-height:1.35}.tl time{font-size:.95rem;text-align:right}.tl span{border-left:4px solid var(--c);background:#f2e9d2aa;padding:10px}.tl.calm span{border-left-style:dotted;background:none;font-style:italic;padding:4px 10px}.tl.done span{text-decoration:line-through}
+#skins{display:flex;justify-content:center;gap:6px;margin-bottom:10px}#skins button{font-size:.85rem;padding:2px 10px}#door{color:#eadfc4}body{color:var(--ink)}
+body[data-skin=m]{--bg:#d8c7a2;--card:#e9dcbd;--ink:#2a2015;--mut:#675540;--brass:#7a5a28;--line:#a08a66;background:repeating-linear-gradient(0deg,transparent 0 31px,#7a5a2814 31px 32px),radial-gradient(ellipse at 50% 30%,#eee2c4,#c4ae85) fixed}
+body[data-skin=m] .box{background:#f0e6cccc;box-shadow:0 3px 14px #4a35204d;border:0;border-top:3px double #22365f;border-bottom:3px double #22365f;padding:20px}body[data-skin=m] .box::before{display:none}body[data-skin=m] h2{font:italic 600 2.6rem 'Cormorant Garamond',serif;color:#22365f}
+body[data-skin=c]{--bg:#21170f;--line:#6d573c;background:repeating-linear-gradient(90deg,#0000 0 70px,#0003 70px 72px),radial-gradient(ellipse at 50% 0,#4a3322,#1a120c) fixed}body[data-skin=c] .box{border-radius:140px 140px 3px 3px;padding-top:56px}body[data-skin=c] .box.cal,body[data-skin=c] .box.roman{border-radius:3px;padding-top:26px}
+#skins{display:none}.meander{height:16px;margin:8px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 15h20V1H4v10h12V5H9' fill='none' stroke='%23a8895a' stroke-width='2'/%3E%3C/svg%3E") repeat-x center}
+#roma,.finis{text-align:center;color:var(--brass);font:500 .85rem Cinzel,serif;letter-spacing:.08em}main{counter-reset:folio}.box{counter-increment:folio}.box::after{content:'· ' counter(folio,upper-roman) ' ·';position:absolute;bottom:7px;right:14px;font:.75rem Cinzel,serif;color:var(--mut)}h2+p b{font:italic 600 1.3rem 'Cormorant Garamond',serif;color:var(--brass)}
+.menu{max-height:420px;overflow-y:auto}.menu button{display:flex;justify-content:space-between;width:100%;margin:6px 0;padding:10px 12px;background:#eadfc3aa}.menu b{font-family:Cinzel,serif;font-weight:600}.menu span{font-style:italic}
+#pop{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;background:#060a14cc}#pop>div{background:radial-gradient(ellipse,#f0e6cc 45%,#cbb68f);color:#2d2318;border:1px solid #6f5a3c;box-shadow:inset 0 0 0 5px #e3d5b4,inset 0 0 0 6px #8d744c,0 0 60px #d3a84f88;padding:28px;text-align:center;max-width:340px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}#pop i{display:inline-block;width:70px;height:70px;line-height:70px;border-radius:50%;background:#22365f;color:#f3d98b;font-size:2rem;font-style:normal;animation:turn 1.2s ease-out}
+@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes turn{from{transform:rotate(-360deg) scale(0)}}@media(prefers-reduced-motion:reduce){#pop *,#pop>div{animation:none}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles button{display:flex;flex-direction:column;align-items:center;padding:14px;border-color:var(--brass)}.tiles b{font:600 2rem Cinzel,serif;color:var(--brass)}
+main{max-width:none;padding:8px clamp(10px,2.5vw,36px);border:0;outline:0}
+header h1{font-size:2.4rem;margin:0}header p{margin:0 0 6px}header p::after{display:none}header .meander{display:none}#roma{margin:2px}
+#banner img{aspect-ratio:auto;height:clamp(120px,22vh,230px);margin-bottom:8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);justify-content:safe center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#view{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 18px;align-items:start}#view>*{grid-column:1/-1;min-width:0}#view>.box{grid-column:auto;margin:18px 0 8px}#view>.box.roman{grid-column:1/-1;width:100%;max-width:800px;justify-self:center}
+#view>h2{margin:10px 0 0}#view>h2::after{display:none}#view>h2+p{margin:4px 0}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.grid.strip{display:flex;overflow-x:auto;margin:16px 0}.grid.strip div,.grid.strip div.wide{flex:none}.grid.strip img,.grid.strip .wide img{height:220px;width:auto;aspect-ratio:4/5}.grid.strip .wide img{aspect-ratio:16/9}
+.blog{display:flex;align-items:flex-start}.blog main{flex:1;min-width:0}.side{display:none}
+#banner img{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;aspect-ratio:auto;object-fit:contain;margin:6px auto 12px;filter:sepia(.45) brightness(.95) contrast(1.05)}
+.grid.strip img,.grid.strip .wide img{height:240px;width:auto;aspect-ratio:auto;object-fit:contain}
+@media(min-width:1000px){.side{display:flex;flex-direction:column;gap:48px;width:clamp(160px,17vw,280px);flex:none;padding:24px 16px}.side img{display:block;width:100%;height:auto;border:8px solid #d8c9a8;box-shadow:0 8px 20px #0008}.side img:nth-child(2){transform:rotate(1.2deg)}.side img:nth-child(odd){transform:rotate(-1.2deg)}.grid.strip{display:none}}
+header{position:relative;margin-bottom:8px}#banner img,#banner picture{display:block;width:100%;border:0;outline:0;box-shadow:none}
+#banner img{height:clamp(260px,52vh,520px);max-height:none;max-width:none;object-fit:cover;object-position:50% 40%;margin:0;filter:none;-webkit-mask-image:linear-gradient(#000 55%,#0000);mask-image:linear-gradient(#000 55%,#0000)}
+header h1{margin-top:-1.9em;position:relative;font-size:clamp(3rem,9vw,5.5rem);text-shadow:0 3px 18px #000}header p{position:relative;text-shadow:0 2px 10px #000}
+.blog main{max-width:1100px;margin:0 auto}
+.melt{grid-column:1/-1;width:100%;height:300px;object-fit:cover;object-position:50% 35%;border:0;outline:0;box-shadow:none;-webkit-mask-image:linear-gradient(#0000,#000 30%,#000 70%,#0000);mask-image:linear-gradient(#0000,#000 30%,#000 70%,#0000)}
+@media(min-width:1000px){.side{width:clamp(170px,19vw,340px);padding:0;gap:0;opacity:.8}.side img,.side img:nth-child(n){border:0;box-shadow:none;transform:none;margin-bottom:-60px;-webkit-mask-image:linear-gradient(#0000,#000 18%,#000 82%,#0000);mask-image:linear-gradient(#0000,#000 18%,#000 82%,#0000)}
+.side:first-child img{-webkit-mask-image:radial-gradient(ellipse 75% 58% at 35% 50%,#000 45%,#0000 100%);mask-image:radial-gradient(ellipse 75% 58% at 35% 50%,#000 45%,#0000 100%)}.side:last-child img{-webkit-mask-image:radial-gradient(ellipse 75% 58% at 65% 50%,#000 45%,#0000 100%);mask-image:radial-gradient(ellipse 75% 58% at 65% 50%,#000 45%,#0000 100%)}.melt{display:none}}
+#banner img,#banner picture img{height:clamp(150px,28vh,260px);object-position:50% 45%}header{margin-bottom:0}header h1{margin-top:-1.4em;font-size:clamp(2.4rem,5vw,3.6rem)}header p{margin:0}
+.box{padding:12px 14px;margin:8px 0 4px}.box.arch{padding:14px}.box h3{margin:.1em 0 .3em}
+.melt{display:none!important}
+#view{gap:0 12px}#view>h2{display:none}#view>.box,#view>.tiles,#view>.row{margin-top:6px}
+.tiles{grid-template-columns:repeat(4,1fr);gap:8px}.tiles button{padding:8px}.tiles b{font-size:1.5rem}
+@media(min-width:1100px){#view{grid-template-columns:repeat(3,minmax(0,1fr))}#view>.tiles,#view>.row,#view>.arch{grid-column:1/-1}.side{max-height:calc(100vh - 40px);overflow:hidden;width:clamp(120px,11vw,190px)}.side img{margin-bottom:-90px}}
+@media(max-height:820px) and (min-width:1100px){.side{display:none}.blog main{max-width:none}}
+.hud{grid-column:1/-1;display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:12px;align-items:center;border:1px solid var(--brass);background:#07101fdd;padding:12px 16px;margin:8px 0;box-shadow:inset 0 0 0 3px #0000,inset 0 0 0 4px #a8895a44}
+.coin{text-align:center}.coin b{display:block;font:600 2.8rem/1 Cinzel,serif;color:#f3d98b;text-shadow:0 0 14px #f3d98b66}.coin .lbl{font:600 .7rem Cinzel,serif;letter-spacing:.25em;text-transform:uppercase;color:var(--brass)}
+.bar{height:9px;background:#050a14;border:1px solid var(--brass);margin:6px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6b4c1a,#f3d98b);box-shadow:0 0 10px #f3d98b99}.coin small{font-size:.8rem}
+.hud .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}.hud .tiles button{padding:6px;margin:0}.hud .tiles b{font-size:1.5rem}.hud .tiles span{font-size:.8rem}
+.quick{grid-column:1/-1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.quick button{padding:6px 12px}
+.dash{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.dash .box{margin:0;padding:12px 16px;max-height:260px;overflow:auto}
+@media(max-width:700px){.hud{grid-template-columns:1fr}.hud .tiles{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr}}
+
+/* calendrier plus grand, contenus centrés */
+.box.cal{max-width:1000px;margin-inline:auto;padding:28px 18px}
+.month{gap:6px}.month button{min-height:88px;font-size:1.05rem}.month em{font-size:.78rem}.month i{font-size:.85rem}
+.box h3,.box .row{justify-content:center;text-align:center}
+.tiles button,.quick,.hud .quick{justify-content:center;text-align:center}
+@media(max-width:700px){.month button{min-height:64px;font-size:.95rem}}
+
+/* v2 : calendrier pleine largeur, contenus centrés (priorité sur les règles précédentes) */
+#view{text-align:center!important}
+#view .box,#view .box p,#view .box h3,#view .box label,#view .box small,#view .box div{text-align:center!important}
+#view .box .row,#view .row,#view label.row,#view .tiles,#view .quick{justify-content:center!important}
+#view label.row .g,#view .row .g{text-align:center!important;flex:0 1 auto!important}
+#view .box.roman,#view .box.roman p,#view .box.roman h3{text-align:left!important}
+#view .box.cal{grid-column:1/-1!important;width:100%!important;max-width:1100px!important;margin-inline:auto!important;padding:30px 22px!important}
+#view .month{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important}
+#view .month button{min-height:110px!important;font-size:1.2rem!important;justify-content:flex-start!important;padding:8px 4px!important;align-items:center!important}
+#view .month em{font-size:.85rem!important}
+#view .month b{font-size:1rem!important}
+@media(max-width:700px){#view .month button{min-height:72px!important;font-size:1rem!important}}
+#view .month button.fer{color:#e0868b!important}#view .month button.fer b{color:#e0868b}
+#view .month em.fer{font-style:normal;color:#e0868b;background:none!important;font-size:.72rem!important}
+#qm{position:fixed;inset:0;z-index:40;background:#060a14f2;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:4vh 16px}
+#qm:empty{display:none}.qbox{width:100%;max-width:860px}
+.qcard{background:#0b1426!important;color:#eadfc4!important;border:1px solid #d3a84f!important;min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:36px!important;font-size:1.1rem}
+.qcard p b{font:600 clamp(1.4rem,3.2vw,2.2rem)/1.25 Cinzel,serif;color:#f3d98b;display:block;margin-bottom:18px}
+.qcard button{display:block;width:100%;text-align:left;font-size:1.25rem;padding:18px 22px;margin:10px 0}
+.qcard progress{height:10px;margin-bottom:16px}
+#qm .arch{margin:0}#qm .arch h3{font-size:2rem}
+.qbox{position:relative}.qx{position:absolute;top:-6px;right:-6px;z-index:2;width:44px;height:44px;border-radius:50%;padding:0;font-size:1.3rem;line-height:1;background:#1a1410;color:#f3d98b;border:1px solid #d3a84f;display:flex;align-items:center;justify-content:center}
+.qcard,.qcard p,.qcard small{color:#2d2318!important}
+.qcard p b{color:#22365f!important;font-family:Cinzel,serif!important}
+.qcard button{color:#2d2318!important;background:#f5ecd6!important;border:1px solid #8c6420!important}
+.qcard button.on,.qcard button.go{background:#22365f!important;color:#f3e6c4!important;border-color:#22365f!important}
+#qm .qcard p,#qm .qcard small{color:#eadfc4!important;text-align:left}#qm .qcard small{color:#b9ad93!important}#qm .qcard button:not(.on){background:#16213a;color:#eadfc4;border-color:#6b7fae}
+
+/* v4 : fenêtre de quiz en parchemin, croix au-dessus de la carte */
+#qm{background:#0a0f1ce6!important}
+#qm .qbox{position:relative!important;max-width:860px}
+#qm .qcard,#qm .qcard.box{background:radial-gradient(ellipse at center,#f1e7cf 40%,#d8c6a2)!important;color:#22201a!important;border:1px solid #6f5a3c!important;box-shadow:inset 0 0 0 5px #e6d8b8,inset 0 0 0 6px #8d744c,0 10px 40px #000a!important}
+#qm .qcard *{color:#22201a!important}
+#qm .qcard p b{color:#22365f!important}
+#qm .qcard small{color:#5b4c36!important}
+#qm .qcard button{background:#f6eedb!important;border:1px solid #8d744c!important;color:#22201a!important}
+#qm .qcard button.on{background:#22365f!important;color:#f6eedb!important;border-color:#22365f!important}
+#qm .qcard button.go{background:#22365f!important;color:#f6eedb!important}
+#qm .qx{position:absolute!important;top:12px!important;right:12px!important;z-index:50!important;width:44px!important;height:44px!important;font-size:1.6rem!important;line-height:1!important;padding:0!important;background:#22365f!important;color:#f6eedb!important;border:1px solid #d3a84f!important;cursor:pointer!important;pointer-events:auto!important}
+#qm .qx:hover{background:#1b2c52!important}
+#qm .box::before,#qm .box::after{display:none!important}
+
+/* v5 : livre */
+#view .tome{display:flex;justify-content:space-between;align-items:baseline;max-width:1000px;margin:6px auto;padding:0 6px;color:#eadfc4!important}
+#view .book{max-width:1000px;margin:0 auto;padding:14px;border:1px solid #a8895a;background:radial-gradient(ellipse at center,#22365f,#0d1830);box-shadow:0 18px 50px #000a,inset 0 0 0 4px #0d1830,inset 0 0 0 5px #a8895a66}
+#view .spread{display:grid;grid-template-columns:1fr 1fr;min-height:520px;box-shadow:0 0 30px #0009}
+#view .leaf{position:relative;padding:34px 40px 40px;background:linear-gradient(180deg,#f5edd6,#e9dcbb);color:#2a2015!important;font:1.08rem/1.8 'EB Garamond',Georgia,serif;text-align:left!important;overflow:hidden}
+#view .leaf.l{box-shadow:inset -26px 0 30px -24px #0007}#view .leaf.r{box-shadow:inset 26px 0 30px -24px #0007}
+#view .leaf h4{font:600 1.2rem Cinzel,serif;color:#22365f!important;margin:0 0 12px;letter-spacing:.04em}
+#view .leaf .pg{margin:0 0 12px;color:#2a2015!important;hyphens:auto;text-align:justify}
+#view .drop::first-letter{float:left;font:600 3.6rem/.9 Cinzel,serif;padding:4px 8px 0 0;color:#22365f}
+#view .outcome{border-left:3px solid #7a3b34;padding-left:12px;color:#4a2a22!important}
+#view .choices{margin-top:16px;display:grid;gap:8px}#view .choices button{text-align:left;padding:12px 14px;color:#f6eedb;background:#22365f;border-color:#4a68a8}#view .choices small{color:#5b4c36!important}
+#view .lock{height:100%;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5b4c36!important;background:repeating-linear-gradient(135deg,#0000 0 14px,#0000000a 14px 15px)}#view .lock b{font:600 1.3rem Cinzel,serif;color:#22365f!important}
+#view .pend{color:#7a6a52!important;text-align:center;margin-top:40%}
+#view .folio{position:absolute;bottom:12px;font:.8rem Cinzel,serif;color:#7a6a52!important}#view .leaf.l .folio{left:40px}#view .leaf.r .folio{right:40px}
+#view .turnbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1000px;margin:12px auto;color:#eadfc4!important}#view .turnbar .why{flex:1;text-align:center;font-style:italic;font-size:.95rem;color:#c9bca2!important}
+#view .turnbar button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:760px){#view .spread{grid-template-columns:1fr}#view .leaf.l{box-shadow:none}#view .leaf.r{display:none}}
+
+/* v6 : livre relié, sceaux ronds */
+#view .book{background:linear-gradient(135deg,#4a2418,#2b150d 60%,#3a1d12);border-radius:10px 16px 16px 10px;padding:22px 26px;border:1px solid #1a0c06;box-shadow:inset 0 0 0 2px #a8895a55,inset 0 0 0 6px #2b150d,inset 0 0 0 7px #d3a84f44,0 24px 60px #000c}
+#view .spread{box-shadow:0 0 0 3px #1a0c06,0 0 0 5px #8a6a3a55,0 12px 30px #000}
+#view .leaf{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f5edd6,#e9dcbb)}
+#view .leaf.l{border-radius:14px 4px 4px 14px}#view .leaf.r{border-radius:4px 14px 14px 4px}
+#view .leaf.l::after,#view .leaf.r::after{content:'';position:absolute;top:0;bottom:0;width:26px;pointer-events:none}
+#view .leaf.l::after{right:0;background:linear-gradient(90deg,#0000,#00000022)}#view .leaf.r::after{left:0;background:linear-gradient(270deg,#0000,#00000022)}
+#view .orn{display:block;width:62%;max-width:260px;margin:0 auto 10px}
+#view .seal{width:64px;height:64px;border-radius:50%;border:3px double #d3a84f;background:radial-gradient(circle at 35% 30%,#b53a48,#6a0f1c 65%,#3f0710);color:#f6e3a4;font:700 2.2rem/1 Cinzel,serif;padding:0 0 4px;display:grid;place-items:center;box-shadow:0 5px 14px #000b,inset 0 2px 3px #ffffff33,inset 0 -3px 6px #0006;cursor:pointer;transition:transform .15s}
+#view .seal:hover:not(:disabled){transform:scale(1.07)}
+#view .seal:disabled{opacity:1!important;background:radial-gradient(circle at 35% 30%,#9a9a9a,#4a4a4a 70%);color:#777;border-color:#666;box-shadow:inset 0 2px 3px #fff3;cursor:not-allowed;transform:none}
+#view .turnbar{justify-content:space-between}#view .turnbar .why{padding:0 10px}
+#view .leaf h4{border-bottom:1px solid #7a6a5260;padding-bottom:6px;text-align:center}
+
+/* v7 : grand livre ancien, détails de reliure et de papier */
+#view{--corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M3 3h34M3 3v34' stroke='%23a8895a' stroke-width='2' fill='none'/%3E%3Cpath d='M9 9h22M9 9v22' stroke='%23a8895a' stroke-width='.8' fill='none'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='none' stroke='%23d3a84f' stroke-width='1.2'/%3E%3Cpath d='M3 46q18 0 34-34' stroke='%23a8895a' fill='none' stroke-width='1'/%3E%3Cpath d='M16 16q6 10 16 16' stroke='%238a6a3a' fill='none' stroke-width='.7'/%3E%3C/svg%3E")}
+#view .tome{max-width:1400px}#view .tome small{font:600 1rem Cinzel,serif;color:#d3a84f!important;letter-spacing:.08em}
+#view .book{position:relative;max-width:min(1400px,96vw);padding:38px 44px 50px;border:2px solid #b8924a;border-radius:12px 18px 18px 12px;background:radial-gradient(ellipse at 30% 20%,#5a3020 0,transparent 60%),repeating-linear-gradient(45deg,#0000 0 3px,#0000001a 3px 4px),linear-gradient(135deg,#4a2418,#2b150d 60%,#3a1d12);box-shadow:inset 0 0 0 4px #2b150d,inset 0 0 0 6px #d3a84f88,inset 0 0 0 9px #2b150d,inset 0 0 40px #000a,0 30px 70px #000d}
+#view .book::before{content:'';position:absolute;inset:14px;border:1px solid #d3a84f66;border-radius:8px;pointer-events:none}
+#view .book::after{content:'';position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);width:18px;height:70px;background:linear-gradient(90deg,#4a0a12,#9b1d2a 45%,#4a0a12);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);box-shadow:0 4px 8px #0008;z-index:-1}
+#view .spread{min-height:min(84vh,920px);box-shadow:0 0 0 3px #1a0c06,0 0 0 5px #8a6a3a77,0 12px 40px #000}
+#view .leaf{padding:64px 72px 72px;font-size:1.25rem;line-height:1.95;background-image:var(--corner),var(--corner),radial-gradient(circle at 18% 82%,#8a5a2a2e 0,transparent 22%),radial-gradient(circle at 82% 12%,#6b3f1a24 0,transparent 16%),radial-gradient(circle at 60% 90%,#7a4a1f1c 0,transparent 12%),repeating-linear-gradient(transparent 0 35px,#7a5a2817 35px 36px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f7efd9,#e6d6b0);background-position:12px 12px,calc(100% - 12px) calc(100% - 12px),0 0,0 0,0 0,0 0,0 0;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat}
+#view .leaf.r{background-position:calc(100% - 12px) 12px,12px calc(100% - 12px),0 0,0 0,0 0,0 0,0 0}
+#view .leaf h4{font:700 1.5rem Cinzel,serif;color:#6e1423!important;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #8a6a3a88;padding-bottom:10px;margin-bottom:18px}
+#view .leaf .pg{font-size:1.2rem}
+#view .drop::first-letter{font:700 5rem/.85 'UnifrakturMaguntia','Cinzel',serif;color:#7a1420!important;padding:6px 12px 0 0}
+#view .orn{width:48%;max-width:360px;margin:0 auto 14px}
+#view .folio{font:600 .9rem Cinzel,serif;letter-spacing:.2em;color:#6a5030!important}
+#view .leaf.l::before,#view .leaf.r::before{content:'';position:absolute;top:50%;width:1px;height:60%;transform:translateY(-50%);background:linear-gradient(#0000,#8a6a3a55,#0000)}
+#view .leaf.l::before{right:-1px}#view .leaf.r::before{left:-1px}
+#view .lock{font-size:1.1rem}#view .lock b{font-size:1.6rem}
+@media(max-width:760px){#view .leaf{padding:48px 34px}#view .book{padding:22px 16px 40px}}
+
+/* v8 : proportions de livre (deux pages 2:3) et écriture manuscrite de Thea */
+#view .book{width:min(1240px,96vw,calc((100vh - 290px) * 4 / 3 + 92px));max-width:none;box-sizing:border-box;margin:0 auto}
+#view .spread{min-height:0;aspect-ratio:4/3;height:auto}
+#view .leaf{padding:50px 58px 56px;font-family:'Caveat','Cormorant Garamond',cursive;font-size:1.65rem;line-height:1.55;color:#1c2a48!important;overflow:hidden}
+#view .leaf .pg{font-family:'Caveat',cursive;font-size:1.65rem;line-height:1.5;text-align:left!important;color:#1c2a48!important;hyphens:none}
+#view .leaf h4{font-family:'Caveat',cursive;font-size:2.1rem;text-transform:none;letter-spacing:0;color:#6e1423!important;font-weight:600}
+#view .drop::first-letter{font:700 4.6rem/.85 'UnifrakturMaguntia','Cinzel',serif;color:#6e1423!important}
+#view .outcome{color:#3a2a4a!important;border-left:3px solid #6e1423;font-style:normal}
+#view .leaf .outcome i{font-family:'Caveat',cursive;font-size:1.6rem}
+#view .lock b{font-family:'Caveat',cursive;font-size:2.2rem;letter-spacing:0;text-transform:none}
+#view .lock{color:#4a5a78!important}
+#view .choices small{font-family:'Caveat',cursive;font-size:1.4rem;color:#4a5a78!important}
+#view .choices button{font-family:'Caveat',cursive;font-size:1.5rem}
+#view .leaf.l::after{background:linear-gradient(90deg,#0000,#0000001c)}
+@media(max-width:760px){#view .spread{aspect-ratio:auto}#view .leaf.l{min-height:62vh}#view .leaf{padding:34px 28px}#view .book{width:96vw}}
+
+/* v9 : texte qui tient dans la page */
+#view .leaf{font-size:clamp(15px,2.5vh,24px)!important;line-height:1.5!important;padding:clamp(22px,4.5vh,50px) clamp(20px,3.6vw,52px) clamp(20px,4vh,46px)!important;overflow:auto!important;scrollbar-width:thin}
+#view .leaf .pg{font-size:clamp(15px,2.5vh,24px)!important;line-height:1.5!important;margin-bottom:.6em!important}
+#view .leaf h4{font-size:clamp(18px,3.2vh,32px)!important;margin-bottom:.4em!important;padding-bottom:.2em!important}
+#view .orn{width:40%!important;margin-bottom:.4em!important}
+#view .choices{margin-top:.8em!important;gap:1px!important}#view .choices button{font-size:clamp(15px,2.4vh,22px)!important;padding:.4em .8em!important}
+#view .choices small,#view .lock b{font-size:clamp(16px,2.6vh,26px)!important}
+#view .drop::first-letter{font-size:clamp(40px,7vh,72px)!important}
+#view .lock{min-height:0!important;padding:1em 0}
+#view .lock p{font-size:clamp(14px,2.2vh,22px)}
+#view .folio{font-size:.75rem!important}
+
+/* v10 : police académique, teintes par chapitre, pages remplies */
+#view .leaf,#view .leaf .pg,#view .leaf h4,#view .lock b,#view .choices button,#view .choices small{font-family:'EB Garamond','Cormorant Garamond',Georgia,serif!important}
+#view .leaf .pg{text-align:justify!important;hyphens:auto}
+#view .leaf h4{font-family:'Cinzel','Cormorant Garamond',serif!important;font-weight:600!important}
+#view .leaf .outcome i{font-family:'EB Garamond',Georgia,serif!important;font-style:italic}
+#view .spread.t0 .leaf{background-color:#f7efd9}
+#view .spread.t1 .leaf{background-color:#eaecdc}#view .spread.t1 .leaf,#view .spread.t1 .leaf .pg{color:#1f3a2e!important}#view .spread.t1 .leaf h4{color:#3f5a2a!important}
+#view .spread.t2 .leaf{background-color:#f4e4da}#view .spread.t2 .leaf,#view .spread.t2 .leaf .pg{color:#4a1a22!important}#view .spread.t2 .leaf h4{color:#7a1423!important}
+#view .spread.t3 .leaf{background-color:#e4e9f0}#view .spread.t3 .leaf,#view .spread.t3 .leaf .pg{color:#1c2a48!important}
+#view .spread .leaf::before{opacity:.8}
+
+/* v11 : texte plus petit, page figée, choix à la même taille */
+#view .leaf{font-size:clamp(12px,1.9vh,18px)!important;overflow:hidden!important}
+#view .leaf .pg{font-size:clamp(12px,1.9vh,18px)!important;line-height:1.45!important}
+#view .leaf .outcome,#view .leaf .outcome i{font-size:inherit!important;font-family:'EB Garamond',Georgia,serif!important;font-style:italic}
+#view .leaf h4{font-size:clamp(13px,2.2vh,22px)!important}
+#view .choices button{font-size:clamp(12px,1.8vh,17px)!important}
+#view .choices small,#view .lock b{font-size:clamp(12px,1.9vh,18px)!important}
+#view .drop::first-letter{font-size:clamp(30px,5vh,52px)!important}
+#view .orn{width:34%!important}
+
+/* jeu */
+#view canvas#cv{touch-action:none}
+
+/* v12 : pages opaques et alignées sur le haut du livre */
+#view .book{position:relative;z-index:1;align-self:start}
+#view .spread{background:#f7efd9;overflow:hidden;align-items:stretch;margin-top:0}
+#view .leaf{background-color:#f7efd9!important;background-clip:padding-box;opacity:1!important;margin:0!important;top:0}
+#view .leaf.r{background-color:#f7efd9!important}
+#view .spread.t1 .leaf{background-color:#eaecdc!important}
+#view .spread.t2 .leaf{background-color:#f4e4da!important}
+#view .spread.t3 .leaf{background-color:#e4e9f0!important}
+#mini{position:fixed;right:16px;bottom:16px;z-index:45;display:none;min-width:150px;padding:10px 16px;text-align:center;cursor:move;touch-action:none;user-select:none;background:radial-gradient(ellipse at center,#f1e7cf 40%,#d8c6a2);color:#22201a;border:1px solid #8a6a3a;box-shadow:0 8px 28px #000a}
+#mini small{display:block;font:600 .75rem Cinzel,serif;letter-spacing:.08em;color:#5b4c36}#mini b{font:600 2rem Cinzel,serif;color:#22365f}
+@media(min-width:900px){.side{display:flex!important;flex-direction:column;gap:30px;width:clamp(150px,16vw,250px);flex:none;padding:24px 10px;opacity:.85}.side img{width:100%;height:auto;border:0;box-shadow:none;transform:none!important;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 88%,#0000)}}
+
+/* v13 : moulures et fondus latéraux */
+nav{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 13V1h16v10H7V5h7' fill='none' stroke='%23b8924a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 0,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 13V1h16v10H7V5h7' fill='none' stroke='%23b8924a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 100%;padding-top:16px!important;padding-bottom:16px!important}
+@media(min-width:900px){
+ .side{position:relative;padding:34px 14px;opacity:1!important}
+ .side::before,.side::after{content:'';position:absolute;top:0;bottom:0;width:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect x='3' y='3' width='10' height='11' fill='none' stroke='%23b8924a' stroke-width='1.3'/%3E%3Crect x='6' y='6' width='4' height='5' fill='%23b8924a'/%3E%3Cpath d='M0 19h16' stroke='%23b8924a' stroke-width='1'/%3E%3C/svg%3E") repeat-y;opacity:.85;pointer-events:none}
+ .blog > .side:first-child::after{right:0}
+ .blog > .side:last-child::before{left:0}
+ .side img{border:0!important;box-shadow:none!important;transform:none!important;-webkit-mask-image:radial-gradient(ellipse 72% 60% at 50% 50%,#000 58%,#0000 100%);mask-image:radial-gradient(ellipse 72% 60% at 50% 50%,#000 58%,#0000 100%);filter:sepia(.25) brightness(.95)}
+ .side img + img{margin-top:-70px}
+}
+
+/* v14 : menu non collant, moulures d'un seul côté, colonnes pleine hauteur */
+nav{position:static!important;top:auto!important}
+body::before{display:none!important}
+@media(min-width:900px){
+ .blog{align-items:stretch!important}
+ .side{width:clamp(200px,21vw,360px)!important;flex:none;align-self:stretch;padding:34px 18px!important;gap:0!important;opacity:1!important}
+ .side img{flex:1 1 0;min-height:0;height:auto!important;width:100%;object-fit:cover;margin:0!important}
+ .side img + img{margin-top:0!important}
+ .blog > .side:first-child::before{display:none}
+ .blog > .side:last-child::after{display:none}
+ .blog > .side:first-child::after{right:0;left:auto}
+ .blog > .side:last-child::before{left:0;right:auto}
+}
+
+/* v16 : colonnes photos de largeur identique de chaque côté, livre centré sur le titre */
+@media(min-width:900px){
+ .blog{display:grid!important;grid-template-columns:clamp(200px,21vw,360px) minmax(0,1fr) clamp(200px,21vw,360px)!important;align-items:stretch!important;position:static!important}
+ .blog main{flex:none!important;width:auto!important;max-width:none!important;margin:0!important;grid-column:2!important}
+ .blog > .side{position:static!important;width:auto!important;grid-row:1}
+ .blog > .side:first-child{grid-column:1!important;left:auto!important;right:auto!important}
+ .blog > .side:last-child{grid-column:3!important;left:auto!important;right:auto!important}
+}
+
+/* v17 : le livre prend la largeur de la colonne centrale, quelle que soit la taille d'affichage ; reliure restaurée */
+#view{container-type:inline-size}
+#view .book{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0 auto!important;position:relative;
+ background-image:radial-gradient(circle at 14px 14px,#e0b85c 3px,#0000 4px),radial-gradient(circle at calc(100% - 14px) 14px,#e0b85c 3px,#0000 4px),radial-gradient(circle at 14px calc(100% - 14px),#e0b85c 3px,#0000 4px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#e0b85c 3px,#0000 4px),linear-gradient(135deg,#4a2418,#2b150d 60%,#3a1d12)!important}
+#view .spread{position:relative}
+#view .spread::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:linear-gradient(90deg,#0000,#00000040 50%,#0000);pointer-events:none;z-index:3}
+#view .tome,#view .turnbar{width:100%!important;max-width:100%!important}
+
+/* v18 : cadre complet (gauche, droite, bas), photos fondues entre elles et dans le fond */
+@media(min-width:900px){
+ .blog{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 13V1h16v10H7V5h7' fill='none' stroke='%23b8924a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom/24px 20px;padding-bottom:26px}
+ .blog::before,.blog::after{content:'';position:absolute;top:0;bottom:26px;width:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect x='3' y='3' width='10' height='11' fill='none' stroke='%23b8924a' stroke-width='1.3'/%3E%3Crect x='6' y='6' width='4' height='5' fill='%23b8924a'/%3E%3Cpath d='M0 19h16' stroke='%23b8924a' stroke-width='1'/%3E%3C/svg%3E") repeat-y;opacity:.9;z-index:4;pointer-events:none}
+ .blog::before{left:0}
+ .blog::after{right:0}
+ .side{-webkit-mask-image:linear-gradient(to bottom,#0000 0,#000 9%,#000 91%,#0000 100%);mask-image:linear-gradient(to bottom,#0000 0,#000 9%,#000 91%,#0000 100%)}
+ .side img{margin:-18px 0!important;-webkit-mask-image:radial-gradient(ellipse 78% 64% at 50% 50%,#000 60%,#0000 100%);mask-image:radial-gradient(ellipse 78% 64% at 50% 50%,#000 60%,#0000 100%)}
+}
+
+/* v19 : colonnes de photos pleines, sans bleu, bord intérieur net et doux, qui rejoignent la bannière */
+@media(min-width:900px){
+ header{position:relative;z-index:0}
+ .blog > .side{position:relative!important;z-index:3;margin-top:-200px!important;align-self:stretch;width:clamp(200px,21vw,360px)!important;padding:0!important;gap:0!important;overflow:hidden;opacity:1!important;background:#0b1426}
+ .blog > .side img{flex:1 1 0;min-height:0;width:100%!important;height:auto!important;margin:0!important;object-fit:cover!important;border:0!important;box-shadow:none!important;transform:none!important;filter:sepia(.2) brightness(.95)!important;-webkit-mask-image:none!important;mask-image:none!important}
+ .blog > .side:first-child{-webkit-mask-image:linear-gradient(90deg,#000 84%,#0000 100%);mask-image:linear-gradient(90deg,#000 84%,#0000 100%)}
+ .blog > .side:last-child{-webkit-mask-image:linear-gradient(270deg,#000 84%,#0000 100%);mask-image:linear-gradient(270deg,#000 84%,#0000 100%)}
+ .blog > .side::before,.blog > .side::after{display:none!important}
+}
+
+/* v20 : photos collées sous la bannière (sans la recouvrir) ; cadre en U jusqu'en bas */
+@media(min-width:900px){
+ .blog > .side{margin-top:0!important;overflow:hidden}
+ .blog > .side::after{display:block!important;content:'';position:absolute;top:0;left:0;right:0;height:70px;background:linear-gradient(#0b1426,#0b142600);z-index:2;pointer-events:none}
+ .blog{padding-bottom:20px!important}
+ .blog::before,.blog::after{bottom:0!important;top:0!important;height:auto!important;z-index:5}
+}
+
+/* v21 : photos depuis le haut de la page, cadre en U sur toute la hauteur */
+@media(min-width:900px){
+ body{position:relative}
+ header{position:relative;z-index:4}
+ .blog{background:none!important;padding-bottom:0!important}
+ .blog::before,.blog::after,.blog > .side::after,.blog > .side::before{display:none!important}
+ .blog > .side{position:absolute!important;top:0!important;bottom:0!important;width:clamp(200px,21vw,360px)!important;z-index:3;margin:0!important;align-self:auto!important;padding:0!important;gap:0!important;overflow:hidden;background:#0b1426}
+ .blog > .side:first-child{left:0!important;right:auto!important}
+ .blog > .side:last-child{right:0!important;left:auto!important}
+ body::before,body::after{content:'';position:absolute;top:0;bottom:0;width:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect x='3' y='3' width='10' height='11' fill='none' stroke='%23b8924a' stroke-width='1.3'/%3E%3Crect x='6' y='6' width='4' height='5' fill='%23b8924a'/%3E%3Cpath d='M0 19h16' stroke='%23b8924a' stroke-width='1'/%3E%3C/svg%3E") repeat-y;display:block!important;z-index:6;pointer-events:none}
+ body::before{left:0}
+ body::after{right:0}
+ #fb{position:absolute;left:0;right:0;bottom:0;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 13V1h16v10H7V5h7' fill='none' stroke='%23b8924a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom/24px 20px;z-index:6;pointer-events:none}
+}
+
+/* v22 : colonnes collées sous la bannière ; cadre en U sur toute la hauteur */
+.fr{position:absolute;top:0;bottom:0;width:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22'%3E%3Crect x='3' y='3' width='10' height='11' fill='none' stroke='%23b8924a' stroke-width='1.3'/%3E%3Crect x='6' y='6' width='4' height='5' fill='%23b8924a'/%3E%3Cpath d='M0 19h16' stroke='%23b8924a' stroke-width='1'/%3E%3C/svg%3E") repeat-y;z-index:7;display:none;pointer-events:none}
+#fl{left:0} #fr2{right:0}
+@media(min-width:900px){
+ body::before,body::after{display:none!important}
+ .fr{display:block}
+ .blog > .side{position:absolute!important;bottom:0!important;top:auto;width:clamp(200px,21vw,360px)!important;z-index:3;margin:0!important;padding:0!important;gap:0!important;overflow:hidden;background:#0b1426}
+ .blog > .side:first-child{left:0!important;right:auto!important}
+ .blog > .side:last-child{right:0!important;left:auto!important}
+ .blog > .side::after,.blog > .side::before{display:none!important}
+ .blog > .side img{flex:1 1 0;min-height:0;width:100%!important;height:auto!important;object-fit:cover!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+ .blog{background:none!important;padding-bottom:0!important}
+ .blog::before,.blog::after{display:none!important}
+ header{position:relative;z-index:4}
+ body{position:relative}
+}
+#fb{position:absolute;left:0;right:0;bottom:0;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 13V1h16v10H7V5h7' fill='none' stroke='%23b8924a' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom/24px 20px;z-index:7;pointer-events:none;display:none}
+@media(min-width:900px){#fb{display:block}}
+
+/* v23 : bannière pleine sans fondu bas, colonnes jusqu'au bas même en plein écran */
+#banner img,#banner picture img{-webkit-mask-image:none!important;mask-image:none!important}
+@media(min-width:900px){ body{min-height:100vh;box-sizing:border-box} .blog{min-height:100%} }
+
+/* v24 : colonnes de photos fondues, fixées aux bords de l'écran : elles vont toujours jusqu'en bas */
+@media(min-width:900px){
+ .blog > .side{position:fixed!important;top:0!important;bottom:0!important;height:100vh!important;width:clamp(200px,21vw,360px)!important;z-index:3;padding:0!important;gap:0!important;overflow:hidden;background:url("img/side_left.jpg") center top/cover no-repeat #0b1426!important;-webkit-mask-image:linear-gradient(90deg,#000 86%,#0000 100%);mask-image:linear-gradient(90deg,#000 86%,#0000 100%)}
+ .blog > .side:first-child{left:0!important;right:auto!important}
+ .blog > .side:last-child{right:0!important;left:auto!important;background-image:url("img/side_right.jpg")!important;-webkit-mask-image:linear-gradient(270deg,#000 86%,#0000 100%);mask-image:linear-gradient(270deg,#000 86%,#0000 100%)}
+ .blog > .side img{display:none!important}
+ #fl,#fr2,#fb{position:fixed!important}
+ #fl,#fr2{top:0!important;bottom:0!important;height:100vh!important}
+ #fb{bottom:0!important;top:auto!important}
+}
+
+/* bibliothèque */
+#view .shelf{display:flex;align-items:flex-end;gap:3px;padding:26px 18px 0;margin:10px auto 0;max-width:1200px;background:linear-gradient(180deg,#2a170e,#140a06);border-top:8px solid #6a4426;border-bottom:16px solid #4a2c18;box-shadow:inset 0 8px 18px #000a,0 10px 24px #000b;flex-wrap:nowrap;overflow-x:auto}
+#view .spine{flex:none;border:0;border-radius:2px 2px 0 0;padding:0;position:relative;cursor:pointer;color:#e7cd8a;box-shadow:inset 2px 0 0 #fff2,inset -2px 0 0 #0006,0 0 0 1px #000a;min-height:60px}
+#view .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 .9rem Cinzel,serif;letter-spacing:.06em;white-space:nowrap;display:inline-block;padding:10px 0;margin:auto;color:#e7cd8a}
+#view .spine.feat span{font-size:1.05rem;color:#f3d98b}#view .spine.feat{box-shadow:0 0 0 2px #d3a84f,0 0 22px #d3a84f66,inset 2px 0 0 #fff3}
+#view .spine.blink{animation:spineglow 1.8s ease-in-out infinite}
+@keyframes spineglow{0%,100%{box-shadow:0 0 0 1px #000a,0 0 6px #d3a84f33}50%{box-shadow:0 0 0 2px #f3d98b,0 0 26px #f3d98b}}
+#view .shelfnote{text-align:center;color:#c9bca2!important;margin:6px 0}
+#view .shelfmsg{text-align:center;color:#f3d98b!important;margin:14px 0;font-style:italic}
+
+/* meuble : chêne sculpté, planches, livres posés sur les planches */
+#view .cab{position:relative;max-width:980px;margin:10px auto 34px;padding:0 26px 0;background:linear-gradient(90deg,#2a160a,#5a3620 5%,#4a2b18 50%,#5a3620 95%,#2a160a);border:2px solid #1a0d06;box-shadow:0 26px 60px #000e,inset 0 0 0 5px #2a170c,inset 0 0 0 7px #8a6a3a40}
+#view .cab::before,#view .cab::after{content:'';position:absolute;top:0;bottom:0;width:26px;background:repeating-linear-gradient(180deg,#0000 0 22px,#0006 22px 24px),linear-gradient(90deg,#6a4426,#3a2112);box-shadow:inset 0 0 0 2px #0005}
+#view .cab::before{left:-2px}#view .cab::after{right:-2px}
+#view .crown{height:44px;margin:0 -26px;background:repeating-linear-gradient(90deg,#0000 0 16px,#0008 16px 18px),repeating-linear-gradient(90deg,#8a5a2e 0 18px,#5a3620 18px 36px);border-bottom:6px solid #1a0d06;box-shadow:0 6px 14px #000a}
+#view .bay{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#120a05,#25140a);box-shadow:inset 0 14px 18px #000d}
+#view .books{display:flex;align-items:flex-end;gap:2px;width:100%;margin:0;padding:0;min-width:0}
+#view .board{height:18px;flex:none;background:linear-gradient(#8a5e34,#4a2c16 60%,#2a170b);box-shadow:0 8px 12px #000b,inset 0 2px 0 #c8a26a55}
+#view .spine{position:relative;min-width:0;border:0;border-radius:2px 2px 0 0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#e7cd8a;overflow:hidden;box-shadow:inset 2px 0 0 #fff2,inset -2px 0 0 #0006}
+#view .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 12px Cinzel,serif;letter-spacing:.04em;line-height:1.05;text-align:center;white-space:normal;overflow:hidden;color:#e7cd8a;display:flex;align-items:center;justify-content:center}
+#view .spine.feat span{color:#f3d98b}
+#view .spine.feat{box-shadow:inset 0 0 0 2px #d3a84f,0 0 18px #d3a84f66}
+#view .spine.blink{animation:spineglow 1.8s ease-in-out infinite}
+#view .shelfnote{text-align:center;color:#c9bca2!important;margin:6px 0}
+#view .shelfnote b{color:#f3d98b}
+#view .shelfmsg{text-align:center;color:#f3d98b!important;margin:14px 0;font-style:italic}
+
+/* meuble large, détaillé */
+#view .cab{max-width:1200px!important;margin:10px auto 34px!important;padding:0 44px!important;background:linear-gradient(90deg,#24130a,#5a3620 4%,#4a2b18 50%,#5a3620 96%,#24130a)!important}
+#view .cab::before,#view .cab::after{width:40px!important;background:repeating-linear-gradient(180deg,#0000 0 30px,#0007 30px 32px),linear-gradient(90deg,#7a5230,#3a2112 60%,#2a170b)!important}
+#view .cab::before{left:0!important}#view .cab::after{right:0!important}
+#view .crown{position:relative;height:64px;margin:0 -44px!important;background:repeating-linear-gradient(90deg,#0000 0 22px,#0008 22px 24px),linear-gradient(#8a5a2e,#5a3620)!important;border-bottom:4px solid #c9a25a55;box-shadow:0 8px 16px #000b}
+#view .crown::before{content:'';position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:120px;height:36px;background:radial-gradient(circle,#c9a25a 0 4px,#0000 5px),linear-gradient(#6a4426,#3a2112);border-radius:60px 60px 0 0;box-shadow:0 0 0 2px #1a0d06}
+#view .bay{min-height:250px!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;position:relative;background:radial-gradient(ellipse at 50% 0,#3a2214,#120a05 70%)!important;box-shadow:inset 0 16px 22px #000e,inset 0 -2px 0 #c9a25a22;padding:0 0 0!important}
+#view .bay .books{flex:1 1 0;min-width:0;display:flex;align-items:flex-end}
+#view .board{width:100%;order:9}
+#view .bay .deco{order:2;margin:0 14px 18px;align-self:flex-end}
+#view .deco.candle{width:26px;height:110px;background:linear-gradient(90deg,#c9bb9a,#f1e6c8 50%,#b4a582);border-radius:3px 3px 0 0;position:relative;box-shadow:inset -3px 0 4px #0006}
+#view .deco.candle i{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:10px;height:18px;border-radius:50% 50% 40% 40%;background:radial-gradient(#fff6c8,#f3b64a 60%,#c76b1a);box-shadow:0 0 16px #f3b64a88}
+#view .deco.frame{width:76px;height:100px;background:linear-gradient(135deg,#c9a25a,#6a4a1c 50%,#c9a25a);padding:7px;box-shadow:0 6px 12px #000b;align-self:flex-start;margin-top:40px}
+#view .deco.frame span{display:block;width:100%;height:100%;background:radial-gradient(ellipse at 50% 35%,#4a3a2a,#140c07)}
+#view .deco.globe{align-self:flex-end}
+#view .base{display:flex;gap:10px;height:200px;margin:0;padding:12px 4px 14px;background:linear-gradient(#3a2112,#1f0f07);box-shadow:inset 0 8px 14px #000a}
+#view .door{flex:1;position:relative;background:repeating-linear-gradient(#0000 0 6px,#0003 6px 8px),linear-gradient(135deg,#5a3620,#3a2112);border:6px solid #2a170b;box-shadow:inset 0 0 0 3px #7a5230,inset 0 0 22px #000}
+#view .door::before{content:'';position:absolute;inset:18px;border:2px solid #c9a25a44;border-radius:2px}
+#view .door b{position:absolute;right:14px;top:50%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d590,#8a6428 70%)}
+#view .door:first-child b{right:auto;left:14px}
+#view .board{height:18px!important;background:linear-gradient(#8a5e34,#4a2c16 60%,#2a170b)!important;box-shadow:0 8px 12px #000b,inset 0 2px 0 #c8a26a55}
+
+/* correctif : étages pleins, livres et tranches visibles, le clignotement retrouve sa tranche */
+#view .crown{position:relative;z-index:0}
+#view .bay{height:300px!important;min-height:0!important;position:relative;z-index:1;overflow:hidden}
+#view .bay .books{height:100%;align-items:flex-end}
+#view .spine{max-height:250px!important}
+#view .spine.feat{max-height:250px!important}
+#view .deco.vase{order:2;width:34px;height:70px;align-self:flex-end;margin:0 16px 18px;border-radius:14px 14px 6px 6px;background:radial-gradient(ellipse at 40% 35%,#a8e0d0,#2f6f66 60%,#133a36);box-shadow:inset -4px 0 6px #0008,0 4px 8px #000a}
+#view .deco.vase::before{content:'';position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#2f6f66}
+
+/* titres sur tranches : lignes séparées, pas de débordement */
+#view .spine .tl{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:4px;height:100%;padding:16px 0;font-style:normal;margin:0 auto;position:relative;z-index:1}
+#view .spine .ln{display:block;writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-family:Cinzel,serif;font-weight:600;letter-spacing:.03em;line-height:1.1;color:#e7cd8a;white-space:nowrap;overflow:hidden;text-align:center}
+#view .spine.feat .ln{color:#f3d98b}
+#view .spine .bands{position:absolute;left:0;right:0;top:18px;height:0;border-top:1px solid #d3a84f99;box-shadow:0 8px 0 #d3a84f66,0 -0px 0 #0000}
+#view .spine{overflow:hidden;position:relative}
+
+/* plus large, tranches couvertes de titres */
+@media(min-width:900px){.blog > .side{width:clamp(150px,15vw,260px)!important}}
+#view .cab{width:100%!important;max-width:none!important}
+#view .spine .bands{display:none}
+
+/* titres lisibles de haut en bas, dans l'ordre, sans être coupés */
+#view .spine .ln{transform:none!important;writing-mode:vertical-rl!important;text-align:center;overflow:visible!important;max-height:none!important;line-height:1.15!important;padding:0 1px}
+#view .spine .tl{flex-direction:row-reverse!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:auto!important;max-height:100%;overflow:hidden;padding:20px 0!important;box-sizing:border-box}
+#view .spine{overflow:hidden!important}
+
+/* titres : lecture de bas en haut, ligne 1 à gauche, chaque ligne sans déborder */
+#view .spine .tl{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:1px!important;height:auto!important;max-height:100%;padding:10px 0!important;box-sizing:border-box;overflow:hidden}
+#view .spine .ln{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;display:block;white-space:nowrap;overflow:hidden;text-align:center;line-height:0.9;letter-spacing:0;font-family:Cinzel,serif;font-weight:600;color:#e7cd8a;margin:0}
+#view .spine.feat .ln{color:#f3d98b}
+
+/* décor maximaliste : cadre peint, buste, horloge, pile de livres */
+#view .deco.frame span{display:block;width:100%;height:100%}
+#view .deco.frame svg{display:block}
+#view .deco.clock{align-self:flex-end;margin:0 14px 22px;filter:drop-shadow(0 6px 8px #000b)}
+#view .deco.bust{align-self:flex-end;margin:0 10px 0 6px;filter:drop-shadow(0 6px 8px #000b)}
+#view .deco.stack{align-self:flex-end;margin:0 6px 0 8px;width:70px;height:34px;display:flex;flex-direction:column;justify-content:flex-end}
+#view .deco.stack i{display:block;height:11px;margin-top:2px;background:linear-gradient(90deg,#3a1d12,#6a3424 50%,#2a1408);box-shadow:inset 0 0 0 1px #0007,0 2px 3px #0008}
+#view .deco.stack i:nth-child(2){width:86%;margin-left:4px;background:linear-gradient(90deg,#1d2a40,#2d3f5e 50%,#14203a)}
+#view .deco.stack i:nth-child(3){width:94%;background:linear-gradient(90deg,#4a3a16,#7a5e24 50%,#2e2410)}
+#view .deco.vase{width:40px;height:74px}
+#view .deco.frame{box-shadow:0 0 0 2px #3a2810,0 8px 16px #000c,inset 0 0 0 3px #d3a84f77}
+
+#view .deco.candle{background:none!important;box-shadow:none!important;width:40px;height:120px;align-self:flex-end;margin:0 14px 18px}
+#view .deco.candle svg,#view .deco.vase svg{display:block}
+#view .deco.vase{background:none!important;box-shadow:none!important;width:40px;height:74px}
+
+#view .bay .deco{flex:none!important}
+#view .bay .books{flex:1 1 auto!important;min-width:0}
+#view .deco.candle svg{width:40px;height:120px}
+
+/* lecture : texte plus grand, page en parchemin, filets ornés (proportions conservées) */
+#view .leaf{font-size:clamp(15px,2.7vh,25px)!important;line-height:1.5!important;color:#2a1d10!important}
+#view .leaf .pg{font-size:clamp(15px,2.7vh,25px)!important;line-height:1.5!important;color:#2a1d10!important}
+#view .leaf h4{font-size:clamp(18px,3.6vh,34px)!important}
+#view .choices button{font-size:clamp(14px,2.3vh,22px)!important}
+#view .leaf{background-color:#f3e6c6!important}
+#view .leaf::after{content:'';position:absolute;inset:14px;border:1px solid #8a6a3a66;border-radius:4px;pointer-events:none}
+
+/* lecture : taille intermédiaire, plus de lignes par page */
+#view .leaf,#view .leaf .pg{font-size:clamp(13px,2.1vh,20px)!important;line-height:1.6!important}
+#view .leaf h4{font-size:clamp(16px,2.8vh,26px)!important}
+#view .choices button{font-size:clamp(13px,1.9vh,18px)!important}
+
+/* bibliothèque : tranche en cours, tranches vides, lecture proportionnelle */
+#view .spine.blink{animation:none!important}
+#view .spine.cur{animation:spineglow 1.8s ease-in-out infinite}
+#view .spine.empty{opacity:.42;filter:saturate(.35)}
+#view .spine.empty:hover{opacity:.6}
+#view .spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#view .leaf{min-width:0;overflow:hidden}
+#view .leaf,#view .leaf .pg{font-size:clamp(12px,1.55cqi,21px)!important;line-height:1.6!important}
+#view .leaf{padding:4.5cqi 4cqi 4cqi!important}
+#view .leaf h4{font-size:clamp(14px,2.2cqi,28px)!important}
+
+/* rétablir les couleurs des tranches ; livre toujours sur deux pages, proportionné à toutes les tailles */
+#view .spine.empty{opacity:1!important;filter:none!important}
+#view .spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+#view .leaf.r{display:block!important}
+#view .leaf.l{min-height:0!important}
+#view .leaf.l,#view .leaf.r{padding:4.5cqi 4cqi 4cqi!important;overflow:hidden}
+#view .leaf .folio{display:block!important}
+
+/* surbrillance au survol des tranches, couleurs conservées */
+#view .spine{transition:filter .15s ease,transform .15s ease,box-shadow .15s ease}
+#view .spine:hover{filter:brightness(1.35) saturate(1.15)!important;transform:translateY(-4px)!important;box-shadow:inset 2px 0 0 #fff3,inset -2px 0 0 #0006,0 0 14px 2px #f3d98b99!important}
+#view .spine.empty:hover{filter:brightness(1.35) saturate(1.15)!important}
+
+/* bibliothèque plus sobre ; confirmation de retrait */
+#view .cab{width:min(100%,860px)!important;margin-left:auto!important;margin-right:auto!important}
+#view .bay{overflow:hidden}
+#view .bay .books{flex:1 1 0!important;min-width:0;overflow:hidden}
+#view .deco.candle{position:relative;z-index:2}
+#rmconf{position:fixed;inset:0;z-index:60;background:#060a14cc;display:flex;align-items:center;justify-content:center;padding:20px}
+#rmconf .rmbox{background:radial-gradient(ellipse at center,#f1e7cf 40%,#d8c6a2);color:#22201a;border:1px solid #8a6a3a;box-shadow:0 10px 40px #000;padding:26px;max-width:340px;text-align:center}
+#rmconf .rmbox button{margin:6px;padding:8px 14px}
+
+/* bibliothèque : planches visibles, bougie entière, décor sur les livres */
+#view .cab{width:min(100%,800px)!important}
+#view .bay::before{content:'';position:absolute;top:0;left:0;right:0;height:16px;z-index:4;background:linear-gradient(#9a6c3c,#5a3620 60%,#2a170b);box-shadow:0 4px 8px #000b,inset 0 1px 0 #d9b07a55}
+#view .bay::after{content:'';position:absolute;top:16px;bottom:18px;left:0;right:0;pointer-events:none;z-index:3;background:linear-gradient(90deg,#0009,#0000 3%,#0000 97%,#0009)}
+#view .board{position:relative;z-index:4}
+#view .board::after{content:'';position:absolute;inset:4px 14px;border-top:1px solid #d3a84f55;border-bottom:1px solid #0008}
+#view .spine::before,#view .spine::after{content:'';position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,#0000,#d3a84fb0,#0000);pointer-events:none}
+#view .spine::before{top:12px}#view .spine::after{bottom:12px}
+#view .deco.candle{width:34px!important;height:150px!important;position:relative;flex:none!important;align-self:flex-end;margin:0 14px 18px;background:none!important;box-shadow:none!important}
+#view .cwick{position:absolute;left:50%;top:22px;width:2px;height:8px;margin-left:-1px;background:#1a1208}
+#view .cflame{position:absolute;left:50%;top:-6px;width:12px;height:28px;margin-left:-6px;border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff8d8,#f7c35a 55%,#d9661a 90%);box-shadow:0 0 14px 4px #f3b64a66}
+#view .cwax{position:absolute;left:4px;right:4px;top:30px;bottom:26px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#b9ad8e,#f4ead0 35%,#fbf5e4 50%,#e6dcc0 75%,#a79a7c);box-shadow:inset -3px 0 4px #0005,0 4px 6px #0007}
+#view .cwax i{position:absolute;top:0;width:6px;height:22px;border-radius:0 0 4px 4px;background:#f4ead0;box-shadow:inset -1px 0 2px #0004}
+#view .cwax i:nth-child(1){left:3px}#view .cwax i:nth-child(2){right:4px;height:14px}
+#view .cholder{position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:50% 50% 8px 8px / 30% 30% 8px 8px;background:radial-gradient(ellipse at 40% 30%,#f0d590,#b8862e 55%,#4a3210);box-shadow:0 4px 8px #000c,inset 0 2px 2px #fff5}
+#view .spine{position:relative}
+
+/* bibliothèque plus étroite ; la bougie n'a qu'une flamme */
+#view .cab{width:min(100%,640px)!important;max-width:640px!important}
+#view .deco.candle .cwax i{position:absolute!important;top:0!important;left:auto!important;right:auto!important;transform:none!important;width:6px!important;height:22px!important;border-radius:0 0 4px 4px!important;background:#f4ead0!important;box-shadow:inset -1px 0 2px #0004!important;margin:0!important}
+#view .deco.candle .cwax i:nth-child(1){left:3px!important}
+#view .deco.candle .cwax i:nth-child(2){right:4px!important;height:14px!important}
+</style><script src="vendor/supabase.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hypatia"><meta name="theme-color" content="#172646"><link rel="icon" href="icon.svg"></head><body><header><div class="meander"></div><p id="roma"></p><div id="banner"></div><h1>Hypatia</h1><p>Amor scientiae · Sapere aude<br><small>L’amour du savoir. Ose savoir.</small></p></header><div class="blog"><aside class="side"><img alt="" loading="lazy" src="img/ms1.jpg"><img alt="" loading="lazy" src="img/gal1.jpg"><img alt="" loading="lazy" src="img/foret.jpg"><img alt="" loading="lazy" src="img/statues.jpg"></aside><main>
+<div id="door"><img alt="" src="img/biblio.jpg"><h1>Hypatia</h1><p><i>Philomathes, celle qui aime apprendre.<br>Édimbourg, fin d’après-midi. La pluie sur les vitraux, une lampe encore allumée à la bibliothèque.</i></p><button id="enter" class="go">Entrer</button></div>
+
+<nav id="nav"></nav><p id="status"><small>Ouverture du cabinet…</small></p><section id="view"></section><div class="meander"></div><p class="finis">☙ Finis coronat opus ❧<br><small>La fin couronne l’œuvre</small></p></main><aside class="side"><img alt="" loading="lazy" src="img/bur1.jpg"><img alt="" loading="lazy" src="img/hor1.jpg"><img alt="" loading="lazy" src="img/liv2.jpg"><img alt="" loading="lazy" src="img/echecs.jpg"></aside></div>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf.worker.min.js"></script>
+<script src="vendor/mammoth.browser.min.js"></script>
+<script>
+const SB_URL='https://sdhvkiaueuvqvwajaztn.supabase.co',SB_KEY='sb_publishable_dMXmUWwJItbrk61W9464jg_b3urPhQd';
+const SB=supabase.createClient(SB_URL,SB_KEY);let SESSION=null;
+const rel=p=>p.replace(/^data\/users\/[^/]+\/?/,'');
+const LS='hyp_db_';
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
+const lsSet=(k,v)=>localStorage.setItem(LS+k,JSON.stringify(v));
+const dirtySet=()=>new Set(JSON.parse(localStorage.getItem('hyp_dirty')||'[]'));
+const saveDirty=d=>localStorage.setItem('hyp_dirty',JSON.stringify([...d]));
+const markDirty=k=>{const d=dirtySet();d.add(k);saveDirty(d)};
+const clearDirty=k=>{const d=dirtySet();d.delete(k);saveDirty(d)};
+async function push(k){const v=lsGet(k);
+ if(localStorage.getItem(LS+k)===null){const{error}=await SB.from('hypatia_data').delete().eq('user_id',SESSION.user.id).eq('key',k);if(!error)clearDirty(k);return}
+ const{error}=await SB.from('hypatia_data').upsert({user_id:SESSION.user.id,key:k,value:v,updated_at:new Date().toISOString()},{onConflict:'user_id,key'});if(!error)clearDirty(k)}
+async function syncAll(){if(!SESSION||!navigator.onLine)return;
+ for(const k of [...dirtySet()])await push(k).catch(()=>{});
+ const{data,error}=await SB.from('hypatia_data').select('key,value').eq('user_id',SESSION.user.id);
+ if(!error)for(const r of data||[]){if(!dirtySet().has(r.key))lsSet(r.key,r.value)}}
+const DB={doc(p){const key=rel(p);return{
+ async set(v){lsSet(key,v);markDirty(key);if(navigator.onLine&&SESSION)await push(key).catch(()=>{})},
+ async get(){const v=lsGet(key);return{data:()=>v??{}}},
+ async delete(){localStorage.removeItem(LS+key);markDirty(key);if(navigator.onLine&&SESSION)await push(key).catch(()=>{})}}},
+ collection(p){const pre=rel(p);return{async get(){const docs=[];
+  for(let i=0;i<localStorage.length;i++){const s=localStorage.key(i);if(!s.startsWith(LS))continue;const k=s.slice(LS.length);if(!k.startsWith(pre))continue;const v=lsGet(k);docs.push({id:k.slice(pre.length).replace(/^\//,''),data:()=>v})}
+  return{docs}}}}};
+const KEYK='hyp_apikey';
+function askCall(msgs){const key=localStorage.getItem(KEYK);if(!key)throw{code:'no_key'};const m=typeof msgs==='string'?[{role:'user',content:msgs}]:msgs;
+ return fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:2500,messages:m})})
+ .then(async r=>{if(!r.ok)throw{code:r.status===401?'bad_key':r.status===429?'rate_limited':'api_error'};const j=await r.json();return{text:j.content.filter(b=>b.type==='text').map(b=>b.text).join('')}})}
+const SAMPLE=Object.assign(msgs=>askCall(msgs),{json:async p=>{const t=(await askCall(p)).text.replace(/```json|```/g,'').trim();try{return JSON.parse(t)}catch(e){throw{code:'invalid_json'}}}});
+const ASSETS={upload:blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r({id:fr.result});fr.readAsDataURL(blob)})};
+const AUTH_USER={id:async()=>SESSION.user.id};
+window.claude={use:async n=>n==='db'?DB:n==='user'?AUTH_USER:n==='sample'?SAMPLE:n==='assets'?ASSETS:null};
+async function exportAll(){const snap=await DB.collection('data/users/'+SESSION.user.id).get();const out={};snap.docs.forEach(x=>out[x.id]=x.data());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));a.download='hypatia-sauvegarde.json';a.click()}
+function showAuth(msg=''){let a=document.getElementById('auth');if(!a){a=document.createElement('div');a.id='auth';a.style.cssText='position:fixed;inset:0;z-index:60;background:#0a0f1cf2;display:flex;align-items:center;justify-content:center;padding:20px';document.body.appendChild(a)}
+ a.innerHTML=`<form id="af" style="background:#f1e7cf;color:#22201a;padding:28px;max-width:380px;width:100%;border:1px solid #8a6a3a;box-shadow:0 10px 40px #000"><h2 style="font-family:Cinzel,serif;color:#22365f;margin:0 0 10px">Hypatia</h2><p style="margin:0 0 14px">Connecte-toi pour retrouver tes données sur tous tes appareils.</p><input id="ae" type="email" placeholder="Adresse e-mail" required style="width:100%;padding:10px;margin:6px 0;font:inherit"><input id="ap" type="password" placeholder="Mot de passe (6 caractères minimum)" required minlength="6" style="width:100%;padding:10px;margin:6px 0;font:inherit"><div style="display:flex;gap:8px;margin-top:10px"><button type="submit" style="flex:1;padding:10px;background:#22365f;color:#f6eedb;border:0;font:inherit;cursor:pointer">Se connecter</button><button id="as" type="button" style="flex:1;padding:10px;font:inherit;cursor:pointer;background:#e6d8b8;color:#22201a;border:1px solid #8a6a3a">Créer un compte</button></div><p id="am" style="color:#7a1423;min-height:1.2em;margin:10px 0 0">${msg}</p></form>`;
+ const go=async signup=>{const email=document.getElementById('ae').value.trim(),password=document.getElementById('ap').value;const{data,error}=await(signup?SB.auth.signUp({email,password}):SB.auth.signInWithPassword({email,password}));
+  if(error){document.getElementById('am').textContent=error.message;return}
+  if(!data.session){document.getElementById('am').textContent='Compte créé. Si Supabase demande une confirmation par e-mail, valide-la puis reconnecte-toi.';return}
+  SESSION=data.session;localStorage.setItem('hyp_uid',SESSION.user.id);a.remove();syncAll().finally(()=>init())};
+ document.getElementById('af').onsubmit=e=>{e.preventDefault();go(false)};document.getElementById('as').onclick=()=>go(true)}
+async function gate(){let s=null;try{s=(await SB.auth.getSession()).data.session}catch(e){}
+ if(s){SESSION=s;localStorage.setItem('hyp_uid',s.user.id)}
+ else if(localStorage.getItem('hyp_uid')&&!navigator.onLine){SESSION={user:{id:localStorage.getItem('hyp_uid')}}}
+ else return showAuth();
+ await syncAll().catch(()=>{});init()}
+addEventListener('online',()=>syncAll());
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=(d=new Date)=>d.toLocaleDateString('sv'),add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},fr=s=>new Date(s+'T12:00').toLocaleDateString('fr',{weekday:'short',day:'numeric',month:'short'});
+const M=['Maths','Physique','Biologie','Chimie'],J=[1,3,7,14,30];
+const base=[['Calcul et fractions','Équations','Fonctions','Dérivées'],['Unités et grandeurs','Mouvement et forces','Énergie','Ondes'],['La cellule','ADN et protéines','Génétique','Physiologie humaine'],['Atomes et tableau périodique','Molécules et liaisons','La mole et les solutions','Réactions chimiques']];
+let S={ctl:M.map((m,i)=>({exam:'',ch:base[i].map(n=>({n,ok:false,j:'',r:[]}))})),plan:{cours:{},done:{}},chrono:{w:50,p:10,goals:[]},ex:{course:'',q:[]},journal:[],chat:[],foi:{},sport:{},lect:{livre:'',d:{},books:[]},cit:[],cours:[],err:[],lib:[],skin:'m',photos:[],story:{w:{},c:0,ch:{}}};
+const S0=JSON.parse(JSON.stringify(S));
+let tab=0,day=iso(),db,uid,ready=false,store='',busy='',pick={},show={},T={left:0,end:0,pause:false},timers={};
+const tabs=['Accueil','Contrôles','Calendrier','Chrono','QCM','Citations','Journal','Claude','Foi','Sport','Lecture','Programme','Mood board','Bibliothèque','Erreurs','Cours','Jeux'];
+const quotes=[['Le hasard ne favorise que les esprits préparés.','Louis Pasteur'],['Diviser chacune des difficultés en autant de parcelles qu’il se peut.','Descartes'],['Ce n’est pas parce que les choses sont difficiles que nous n’osons pas ; c’est parce que nous n’osons pas qu’elles sont difficiles.','Sénèque'],['Partir de zéro, c’est encore partir.','Hypatia'],['Une page comprise vaut mieux que dix pages survolées.','Hypatia'],['Tu n’es pas en retard, tu es en chemin.','Hypatia']];
+function say(t){$('#status').innerHTML=t?`<small>${E(t)}</small>`:''}
+function save(k){if(!ready)return;clearTimeout(timers[k]);timers[k]=setTimeout(async()=>{try{const v=JSON.stringify(k==='ex'&&S.ex.course.length>60000?{...S.ex,course:''}:S[k]);if(db)await db.doc(`data/users/${uid}/${k}`).set({v});else localStorage.setItem('hyp_'+k,v)}catch(e){say('La dernière modification n’a pas pu être enregistrée.')}},500)}
+async function init(){
+ let failed=false;
+ try{const work=(async()=>{const d=await window.claude?.use('db'),u=await window.claude?.use('user');if(d&&u){const id=await u.id();const snap=await d.collection('data/users/'+id).get();snap.docs.filter(x=>!x.id.includes('/')&&x.data().v).forEach(x=>S[x.id]=JSON.parse(x.data().v));db=d;uid=id}})();
+ await Promise.race([work,new Promise((_,no)=>setTimeout(no,10000))])}catch(e){failed=true}
+ if(failed){say('Tes données n’ont pas pu être chargées. Rien ne sera modifié : recharge la page.');return}
+ if(!db){try{for(const k in S){const v=localStorage.getItem('hyp_'+k);if(v)S[k]=JSON.parse(v)}}catch(e){}store='Sauvegarde sur cet appareil seulement.'}
+ migrate();S.story.books=S.story.books||{};if(!S.story.books['Ce qui bat encore'])S.story.books['Ce qui bat encore']=BOOK_DEFAULT;applyBook(S.story.books[S.story.cur||'Ce qui bat encore']||BOOK_DEFAULT);S.lect.books??=S.lect.livre?[{t:S.lect.livre,a:'',total:0,page:0,note:'',fin:''}]:[];if(S.ex.q.length&&!S.lib.length)S.lib=[{t:'Exercice précédent',d:iso(),type:'Exercice',q:S.ex.q}];ready=true;
+if(!(S.story&&S.story.reset4)){for(const k of Object.keys(S0)){if(k!=='photos')S[k]=JSON.parse(JSON.stringify(S0[k]))}S.story.books={'Ce qui bat encore':BOOK_DEFAULT};S.story.reset4=1;for(const k of Object.keys(S0))save(k);save('story');applyBook(BOOK_DEFAULT)}
+say(store);render()}
+const due=d=>S.ctl.flatMap((s,i)=>s.ch.flatMap((c,k)=>c.j?J.filter(n=>add(c.j,n)<=d&&!c.r.includes(n)&&(d===iso()||add(c.j,n)===d)).map(n=>({i,k,n,t:`${M[i]} : ${c.n} (J+${n})`})):[]));
+
+$('#enter').onclick=()=>$('#door').remove();
+const src=id=>id.startsWith('data:')||id.startsWith('img/')?id:'';
+const PH=['faculte','livres','philomath','bureau','enseigne','echecs','savoir'].map(n=>`img/${n}.jpg`),BAN=['faculte','livres','bureau','echecs','enseigne'];
+function decor(){const b=$('#banner');if(!b.innerHTML)b.innerHTML='<picture><source media="(max-width:700px)" srcset="img/banner-m.jpg"><img alt="Forêt, faculté gothique, bibliothèque, statues et machine à écrire" src="img/banner.jpg"></picture>'}
+async function addPhotos(files){say('Ajout des photos…');try{const as=await window.claude?.use('assets');if(!as)throw 0;for(const f of files){const im=await createImageBitmap(f),r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const b=await new Promise(o=>c.toBlob(o,'image/jpeg',.82));S.photos.push((await as.upload(b)).id);save('photos')}say('')}catch(e){say('Une photo n’a pas pu être ajoutée. Essaie avec une image JPEG ou PNG.')}render()}
+const PL=['Suites*2,Limites*2,Dérivation*2,Exponentielle*1,Logarithme*2,Intégration*2,Probabilités*2,Géométrie dans l’espace*1,Nombres complexes*2,Arithmétique*1',
+'Électromagnétisme*4,Biomécanique*3,Optique géométrique*3,Ondes*3,Révision*2,QCM*2',
+'Cellule : osmose, transports, mitose et méiose*3,Génétique*4,Diversité et évolution*3,Écologie*4,Révision*1,QCM*2',
+'Structure de la matière et tableau périodique*2,États de la matière et mélanges*2,Réaction chimique*2,Équilibre chimique*2,Acides et bases*2,Oxydoréduction et piles*2,Molécules organiques*3,Révision*1,QCM*1']
+.map(s=>[...s.matchAll(/(.+?)\*(\d)(?:,|$)/g)].flatMap(m=>Array(+m[2]).fill(m[1])));
+const WK=[...PL[0].map((_,w)=>({d:add('2027-01-04',w*7),n:PL.map(p=>p[w])})),{d:'2027-05-03',n:Array(4).fill('QCM et annales')},{d:'2027-07-01',n:Array(4).fill('Sprint : annales chronométrées')}];
+const week=d=>[...WK].reverse().find(w=>w.d<=d)||WK[0];
+const NOT=[['Suites','Limites','Dérivation','Exponentielle','Logarithme','Intégration','Probabilités','Géométrie dans l’espace','Nombres complexes','Arithmétique'],['Électromagnétisme','Biomécanique','Optique géométrique','Ondes'],['Cellule : osmose, transports, mitose et méiose','Génétique','Diversité et évolution','Écologie'],['Structure de la matière et tableau périodique','États de la matière et mélanges','Réaction chimique','Équilibre chimique','Acides et bases','Oxydoréduction et piles','Molécules organiques']];
+function migrate(){S.ctl.forEach((s,i)=>{if(s.v2)return;s.ch=[...NOT[i].map(n=>s.ch.find(c=>c.n===n)||{n,ok:false,j:'',r:[]}),...s.ch.filter(c=>!NOT[i].includes(c.n)&&(c.ok||c.j||!base[i].includes(c.n)))];s.v2=1})}
+const EDT={1:[[510,630,0],[630,750,1],[810,1080,2]],2:[[480,660,0],[660,780,3],[840,960,1],[960,1080,4]],3:[[840,1080,3]],4:[[480,690,2],[780,960,5],[960,1080,4]],5:[[480,660,0],[660,780,1]]};
+function schedule(d){
+ const wd=new Date(d+'T12:00').getDay(),vac=d<'2027-01-04',cl=vac?[]:EDT[wd]||[],w=week(d).n,rest=['12-24','12-25','12-31','01-01'].includes(d.slice(5))&&vac;
+ const fx=cl.map(([a,b,i])=>[a,b,i===4?'Anglais':i===5?'DST':`${M[i]} (cours) : ${w[i]}`]),early=cl[0]?.[0]===480;
+ const put=(a,b,n)=>{if(!fx.some(x=>a<x[1]&&b>x[0]))fx.push([a,b,n])};
+ put(early?435:480,early?465:510,'Petit-déjeuner et lecture du matin');
+ const l=cl.length?({2:780,4:705,5:780}[wd]||750):750;put(l,l+60,'Déjeuner');
+ if(wd===6&&!vac)put(540,660,'Test blanc : 40 questions');
+ if([1,3,5,6].includes(wd))put(1095,1140,'Sport');put(1170,1215,'Dîner');if(dueErr(d).length)put(1215,1265,`Revoir mes erreurs (${dueErr(d).length})`);put(1275,1320,'Lecture du soir, puis coucher à 22 h');
+ fx.sort((a,b)=>a[0]-b[0]);
+ const rev=due(d),out=[];let t=early?465:480,n=0,max=vac?0:rest?2:wd===0||wd===6?3:cl.length?({3:4,5:4}[wd]||1):6;
+ for(const f of [...fx,[1320,1320,'']]){
+  while(f[0]-t>=45&&n<max){const i=(n+new Date(d+'T12:00').getDate())%4;out.push([t,t+50,rev[n]?'Révision '+rev[n].t:wd===0?`Relecture ${M[i]} (rien de nouveau)`:wd===6?'Correction du test blanc et carnet des erreurs':`${M[i]} : ${w[i]}`]);t+=50;n++;if(f[0]-t>=10){out.push([t,t+10,'Pause']);t+=10}}
+  if(f[2])out.push(f);t=Math.max(t,f[1])}
+ return out}
+const hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const chk=(a,v,label,x='')=>`<label class="row"><input type="checkbox" data-a="${a}" data-x="${x}" ${v?'checked':''}><span class="g ${v?'done':''}">${E(label)}</span></label>`;
+const btn=(a,l,x='',c='')=>`<button data-a="${a}" data-x="${x}" class="${c}">${l}</button>`;
+const jlist=()=>due(iso()).map(r=>{const l=S.cours.filter(c=>c.m===r.i&&c.ch===S.ctl[r.i].ch[r.k].n);return chk('rev',false,'Aujourd’hui, révision de '+r.t,`${r.i},${r.k},${r.n}`)+l.map(c=>'').join(' ')}).join('')||'<small>Rien à réviser aujourd’hui. Marque un chapitre « vu » dans Contrôles pour lancer ses J.</small>';
+const hr=new Date().getHours(),op={Matin:hr<12,'Après-midi':hr>=12&&hr<18,Soir:hr>=18},COL=['#2f4a7d','#7a3b34','#4d6238','#6b4a72'];
+const prog=()=>{const all=schedule(day);return (day<'2027-01-04'?'<p><i>Vacances : repos. Le programme commence le 4 janvier.</i></p>':'')+[['Matin',0,720],['Après-midi',720,1080],['Soir',1080,1440]].map(([nom,a,z])=>{const l=all.filter(b=>b[0]>=a&&b[0]<z);if(!l.length)return'';const n=l.filter(b=>S.plan.done[day+b[0]]).length;
+ return `<details data-m="${nom}" ${op[nom]===false?'':'open'}><summary>${nom}<small>${n}/${l.length}</small></summary>${l.map(b=>{const k=day+b[0],ok=S.plan.done[k],i=M.findIndex(m=>b[2].includes(m)),p=/^(Pause|Petit|Déjeuner|Dîner|Lecture)/.test(b[2]);return `<label class="tl ${p?'calm':''} ${ok?'done':''}" style="--c:${i<0?'#80602f':COL[i]}"><time>${hm(b[0])}<br><small>${hm(b[1])}</small></time><span>${E(b[2])}</span><input type="checkbox" data-a="bloc" data-x="${k}" ${ok?'checked':''}></label>`}).join('')}</details>`}).join('')};
+document.addEventListener('toggle',e=>{const m=e.target.dataset?.m;if(m)op[m]=e.target.open},true);
+const FER={'2026-12-25':'Noël','2027-01-01':'Jour de l’an','2027-03-29':'Lundi de Pâques','2027-05-01':'Fête du travail','2027-05-06':'Ascension','2027-05-08':'Victoire 1945','2027-05-17':'Lundi de Pentecôte','2027-07-14':'Fête nationale','2027-08-15':'Assomption'};
+let mo=iso().slice(0,7);
+const MOIS=['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08'],nm=m=>new Date(m+'-15T12:00').toLocaleDateString('fr',{month:'long',year:'numeric'});
+function cal(){const first=new Date(mo+'-01T12:00'),off=(first.getDay()+6)%7,len=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ let s=['L','M','M','J','V','S','D'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off);
+ for(let j=1;j<=len;j++){const d=mo+'-'+String(j).padStart(2,'0'),wd=(off+j-1)%7,ex=S.ctl.map((c,i)=>c.exam===d?M[i].slice(0,4):'').filter(Boolean);
+  const tag=FER[d]?`<em class="fer">${FER[d]}</em>`:ex.length?`<em class="ex">${ex.join(' ')}</em>`:d<'2027-01-04'?'<em>Vac.</em>':wd===5?'<em>Test</em>':wd===3?'<em>DST</em>':wd<5?'<em>Cours</em>':'';
+  s+=`<button data-a="day" data-x="${d}" class="${d===day?'on':''} ${d===iso()?'now':''} ${FER[d]?'fer':''}">${j}${tag}${(due(d).length||dueErr(d).length)&&d>=iso()?'<i>❦</i>':''}</button>`}
+ return `<div class="box cal"><div class="row">${btn('prev','‹')}<select class="g" data-a="mois" aria-label="Mois">${MOIS.map(m=>`<option value="${m}" ${m===mo?'selected':''}>${nm(m)}</option>`).join('')}</select>${btn('next','›')}</div><div class="month">${s}</div><small>❦ révision J prévue</small></div>`}
+const daily=(key,items)=>items.map((t,n)=>chk('daily',S[key][iso()]?.[n],t,key+','+n)).join('');
+const ST=[
+['Table numéro sept','Faculté de médecine d’Édimbourg, un mardi de novembre. Il pleut sur Teviot Row, et l’amphithéâtre sent le formol et le café froid. Thea Lennox rêve d’être chirurgienne depuis l’âge de dix ans, et personne dans la promotion ne tient un scalpel comme elle. Ce matin-là, l’équipe de travaux pratiques ouvre le corps numéro sept, un donneur anonyme arrivé la veille. Sous les côtes gauches, une cicatrice toute fraîche, soignée, avec un fil de suture que personne n’a posé en salle d’opération. Thea a déjà vu des tas de corps, mais pas celui-là : le foie a perdu un lobe, et la plaie est fermée avec une précision qui ne ressemble à aucun geste d’étudiant. Quand le professeur demande qui a fait cette intervention, personne ne répond. Thea, elle, note le numéro de la table et le nom du registre. Elle ne l’avoue à personne, pas même à son amie Priya, mais elle a déjà décidé de comprendre.',['Signaler l’anomalie au professeur','Garder ça pour toi et enquêter'],['Le professeur te remercie froidement et classe l’affaire. Le lendemain, ta table de travaux pratiques a changé de place, et ton nom ne figure plus sur la liste du registre.','Tu ne parles à personne. Le soir même, tu ouvres le registre des donneurs à la bibliothèque, en te cachant derrière une pile de manuels.']],
+['Le veilleur','La morgue de la faculté ne ferme jamais tout à fait. La nuit, c’est Callum Reid qui la surveille : brancardier, ancien étudiant renvoyé pour une histoire de notes falsifiées, des cernes qui racontent des nuits blanches. Il mange des clémentines devant les tiroirs réfrigérés et ne lève pas les yeux quand tu entres. « Tu es la troisième à poser des questions sur la sept », dit-il. « Les deux autres ont arrêté. » Il y a dans sa voix quelque chose de fatigué et de lucide, comme s’il avait déjà vu la fin de l’histoire. Il t’explique, sans te regarder, que les donneurs de la table sept venaient tous de la gare de Waverley, qu’ils dormaient dans les recoins de la ville, et qu’un jour, plus personne ne les a revus. Il ne te dit pas pourquoi il est encore là. Tu comprends seulement qu’il attend quelqu’un qui ne viendra pas.',['Lui demander ce qu’il sait vraiment','Fouiller les tiroirs pendant qu’il mange'],['« L’une a eu peur. L’autre a eu une bourse. » Il te tend un quartier de clémentine, comme on scelle une trêve. Tu acceptes, et pour la première fois depuis le début, quelqu’un te parle sans mentir.','Il te surprend au deuxième tiroir, soupire, et te donne la bonne clé. « Au moins, fais-le bien. » Tu sais maintenant qu’il ne t’empêchera pas de chercher, mais qu’il te surveille.']],
+['Ceux qu’on ne cherche pas','Callum t’emmène dans les étages du bas, là où les bâtiments anciens rejoignent la vieille chapelle, et il ouvre un carnet à la couverture usée. Trois donneurs, trois cicatrices, trois noms, et à côté de chacun, une date, puis le mot « essai ». Il connaît leurs visages : Dougie qui vendait des journaux près de Waverley, une femme qu’il appelle seulement « la Dame au manteau bleu », et un garçon qu’on a retrouvé dans le canal. L’hiver dernier, quelqu’un leur a proposé un essai clinique, payé en liquide, sans contrat. « Quand des gens comme eux disparaissent, dit Callum, la ville ne compte pas. » Il s’arrête. « Moi, je compte. Je les ai tous notés. » Thea réalise alors que le carnet n’est pas une enquête, c’est un registre de deuil, et que l’homme assis à côté d’elle a passé des mois à le tenir seul.',['Proposer de porter le carnet à la police','Garder le carnet pour toi'],['Callum secoue la tête. « La police a déjà eu ce dossier. Il a disparu de ses tiroirs. » Il te demande de réfléchir avant de bouger, et tu sens que sa confiance se joue sur ce choix.','Tu glisses le carnet dans ton sac. Callum ne proteste pas, mais il te regarde partir comme si c’était la pire des décisions possibles.']],
+['Points de suture','Une nuit de pluie, dans une cave voûtée sous la faculté où Callum a installé un vieux lit de camp, tu le retrouves allongé, la manche relevée. Une entaille à l’avant-bras s’est infectée, rouge et chaude. Il a déjà essayé de la nettoyer tout seul, et ça ne tient pas. Thea a les mains sûres : elle désinfecte, elle serre les bords, elle recoud en silence, avec le fil qu’elle garde dans sa trousse depuis les travaux pratiques. Callum serre les dents sans un mot. Au dernier point, ses doigts tremblent, et ce n’est pas la douleur. « Tu répares toujours ce que tu n’as pas le droit de toucher ? » demande-t-il, tout près. Elle ne répond pas tout de suite. Elle se demande si elle a déjà vu cette suture quelque part, un nœud inversé, très particulier. Elle n’a encore rien dit, mais elle y pense.',['Lui raconter ce que tu as remarqué sur le nœud','Lui dire que ça ne te regarde pas et t’en aller'],['« Un nœud inversé, dit-elle. Je l’ai vu aux travaux pratiques, sur le corps numéro sept. » Callum ferme les yeux. Pour la première fois, il te raconte une partie de la vérité sur Crane.','Tu remballes ton matériel. « Tu n’as pas besoin de moi », dis-tu. Il répond doucement : « Ça, c’est ce que tu crois. » Tu sors dans la pluie, et tu n’es plus sûre de rien.']],
+['Le maître','Le professeur Alistair Crane, légende de la transplantation, dirige le service de chirurgie que Thea rêve de rejoindre depuis toujours. Il sourit beaucoup, il se souvient des prénoms, il parle de l’honneur de la profession comme d’une confession. Il la choisit pour l’assister au bloc, la semaine suivante, sur une opération lourde. Elle est comblée, presque ivre de joie. Et pourtant, au moment de l’intervention, elle reconnaît sa suture : le même nœud inversé, exactement celui de la table sept. Crane l’observe par-dessus son masque. « Vous avez l’œil, mademoiselle Lennox. » Il lui propose de continuer à travailler avec lui, de devenir sa chirurgienne attitrée, et d’oublier ce qu’elle a vu. Le choix est simple, mais le prix ne l’est pas.',['Accepter le poste pour l’observer de près','Refuser net et quitter le bloc'],['Elle accepte, sourit, remercie. Le soir, elle recopie son planning et ses codes d’accès. Elle apprend vite à mentir, et elle s’en étonne elle-même.','Elle refuse. « Dommage », dit Crane. Le lendemain, son badge d’accès au bloc ne fonctionne plus, et une lettre de la faculté l’attend dans sa boîte.']],
+['La clinique','Une ancienne clinique derrière Leith, fermée depuis des années, mais dont les lumières brillent encore au deuxième étage. Thea et Callum y entrent par une fenêtre de la cuisine. Les couloirs sentent le désinfectant et la poussière. Dans une chambre, une femme est vivante, branchée à des perfusions, et elle murmure des prénoms : Dougie, Lorna, Ewan. Thea reconnaît l’un des noms du carnet. Callum tombe à genoux près du lit, la main sur la barrière métallique, et ne dit plus rien pendant de longues secondes. Dehors, des phares balaient les vitres. Quelqu’un frappe à la porte de service. « Pars, dit Callum. Ils me croiront coupable. Pas toi. » Il te pousse vers la fenêtre, et tu sens sa main trembler dans la tienne.',['Rester et témoigner avec lui','Partir par la fenêtre et prévenir quelqu’un'],['Tu restes. Quand les hommes entrent, tu poses ton téléphone sur la table, enregistrement lancé, et tu dis à voix haute ce que tu as vu. Ils hésitent.','Tu sautes dans le jardin humide. Ton téléphone vibre : un message anonyme, « Il ment. Ne le crois pas ». Tu ne sais plus à qui faire confiance.']],
+['La garde à vue','Au commissariat de Gayfield Square, la lumière est trop blanche. On accuse Callum : son badge a été scanné dans la clinique, ses notes sont dans la poubelle de l’amphithéâtre, et une clémentine épluchée a été retrouvée sur la table sept. Thea est convoquée comme témoin. Crane arrive en costume sombre, les mains propres, et propose un marché avec un sourire discret : son silence contre une place d’internat et une recommandation qui ouvrirait toutes les portes d’Écosse. « Vous avez jusqu’à l’aube, dit-il. Je vous laisse réfléchir. » Dans la salle d’attente, Thea entend Callum crier son nom à travers la porte. Elle a jusqu’à l’aube pour choisir entre la carrière qu’elle a toujours voulue et l’homme qui a peut-être tout perdu pour la vérité.',['Choisir Callum et livrer les carnets','Faire semblant d’accepter le marché de Crane'],['Elle pose les carnets sur le bureau de l’inspecteur. Sa réputation vacille, son nom est dans les journaux. Mais pour la première fois, elle respire librement.','Elle serre la main de Crane. Dans sa poche, son téléphone enregistre encore. Crane, lui, sourit comme quelqu’un qui a déjà gagné.']],
+['Ce qui bat encore','La femme de la clinique témoigne, et la voix de Dougie figure parmi les noms de l’enregistrement. Crane est arrêté à la sortie de l’hôpital, sans un mot. Au matin, la cellule de Callum est vide, et sur la table sept de l’amphithéâtre, on trouve une clémentine épluchée et un mot tracé à la main : « Il y en avait d’autres avant nous. Londres. Ne me suis pas. » Thea regarde les horaires de la gare de Waverley, puis la carte de l’Écosse, puis le carnet. La vérité n’est pas finie. Elle ne l’a jamais été. Le train pour Londres part dans quarante minutes. Fin du tome I.',['Prendre le train pour Londres','Rester à Édimbourg et chercher la suite ici'],['Tu montes dans le train, le carnet serré contre toi. Le paysage défile, et tu as la certitude que le tome II commence maintenant.','Tu restes. Sur le registre de la morgue, une dernière ligne t’attend, écrite à l’encre verte, avec ton nom.']]];
+
+/* Chapitres 1 à 3 : version longue */
+ST[0][1]='Faculté de médecine d’Édimbourg, un mardi de novembre. Il pleut sur Teviot Row depuis l’aube, et les vitres de l’amphithéâtre sont embuées par la chaleur des corps. Ça sent le formol, la craie, le café froid et le savon bon marché des vestiaires. Thea Lennox s’assoit au troisième rang, comme toujours, son carnet ouvert à une page vierge et son stylo déjà à la main.\n\nElle rêve d’être chirurgienne depuis l’âge de dix ans, depuis le jour où un médecin de l’hôpital royal a recousu la main de son père après un accident de scie dans l’atelier de Leith. Son père réparait des horloges. Sa mère cousait des robes pour les mariées du quartier. Personne, dans la famille, n’avait jamais franchi la porte d’une faculté de médecine. Thea a obtenu sa place à force de nuits blanches, de fiches en couleurs et de répétitions devant le miroir de la salle de bain. Elle ne le raconte à personne. Ça lui évite d’avoir à répondre à la question suivante : et si tu échoues ?\n\nCe matin-là, l’équipe de travaux pratiques est appelée au sous-sol. Le professeur Marwick arrive en retard, un thé à la bergamote dans une tasse à fleurs, et il prend place devant la table numéro sept sans un mot d’excuse. Le corps est celui d’un homme d’une cinquantaine d’années, arrivé la veille de l’hôpital royal par le monte-charge de service. Les papiers sont en règle. Le nom est écrit sur l’étiquette : donneur anonyme, décès naturel, consentement signé.\n\nMarwick commence la leçon d’une voix lente. Cavité abdominale. Foie. Rate. Il décrit chaque organe comme on lit une liste de courses. Puis il s’arrête, au milieu d’une phrase, et les étudiants se penchent par réflexe. Sous les côtes gauches, une cicatrice fraîche, soignée, fermée par un fil de suture que personne n’a posé en salle d’opération. Un fil fin, noir, dont le nœud est inversé.\n\nThea connaît les points de Lister, les points en X, les points de matelas et les points en U, qu’elle a répétés sur des oranges pendant trois semaines. Celui-ci est différent. Le nœud est serré avec une précision qui ne ressemble à aucun geste d’étudiant, et une précision qui n’a pas été pratiquée sur un cadavre, mais sur quelqu’un de vivant, dans une pièce propre et bien éclairée.\n\nPriya, sa voisine de paillasse, se penche et chuchote : « Quelqu’un a opéré ce type avant sa mort. » Thea hoche la tête sans répondre. Marwick a entendu. Il pose sa tasse sur la table en acier, et son sourire ne bouge pas.\n\n« Les donneurs ont parfois des antécédents, dit-il. Des interventions anciennes, des prises en charge hors faculté. Ce n’est ni notre affaire ni la vôtre. Vous êtes ici pour apprendre à voir ce qui est là, pas ce qui n’y est pas. »\n\nIl referme le dossier, qu’il tenait ouvert à la page du registre. Thea voit le numéro de la table, l’heure, le tampon de l’hôpital royal. Elle les note dans son carnet, un par un, sans lever la tête. Elle ne l’avoue à personne, pas même à Priya, mais elle a déjà décidé de comprendre.\n\nEn remontant l’escalier, elle croise le tableau d’affichage où sont punaisés les résultats des travaux pratiques. Son nom figure en tête de liste, avec une note que personne d’autre n’a. Elle devrait être fière. Elle se sent seulement observée, comme si quelqu’un, quelque part au-dessus d’elle, avait lu la même chose qu’elle et attendait de voir ce qu’elle allait faire.\n\nDans le couloir, une odeur de bergamote flotte encore. Le professeur Crane, chirurgien de transplantation réputé, parle à voix basse avec Marwick devant la porte du service. Il se tourne vers Thea au moment où elle passe, et lui adresse un hochement de tête poli, presque paternel. Ses yeux restent un instant sur son carnet, comme s’il savait ce qu’elle venait d’écrire.\n\nLe soir, dans sa chambre de Marchmont, Thea relit ses notes à la lampe. Elle a noté la date, l’heure, le numéro de table, le tampon, et le nœud. Une phrase de Marwick lui revient, presque machinale : « Ce qui n’est pas dans le dossier n’existe pas. » Elle l’écrit à son tour en bas de la page, puis elle hésite, et ajoute en dessous : « Ce qui n’est pas dans le dossier a été effacé. Quelqu’un le voulait. »\n\nElle éteint la lampe, mais ne dort pas. À deux heures du matin, son téléphone vibre sur la table de nuit. Un numéro inconnu, aucun message. Elle regarde l’écran jusqu’à ce qu’il s’éteigne. Demain, elle devra choisir : aller voir le professeur, ce qui reviendrait à lui signaler qu’elle a remarqué, ou garder l’affaire pour elle, et chercher seule ce que personne ne veut lui montrer.';
+ST[1][1]='La morgue de la faculté ne ferme jamais tout à fait. La nuit, c’est Callum Reid qui la surveille : brancardier, ancien étudiant renvoyé pour une histoire de notes falsifiées, des cernes qui racontent des nuits blanches et des mots qu’on ne lui laisse pas dire. Il a des mains larges, une voix basse, et une façon de ne jamais regarder les gens en face quand il leur parle. Il ressemble à quelqu’un qui a cessé d’attendre qu’on lui fasse confiance.\n\nThea descend au sous-sol à minuit passé, en ayant pris soin de ne croiser personne dans l’escalier. La porte de la morgue est entrouverte. Une lampe à pied éclaire la salle carrelée, les tiroirs réfrigérés alignés comme une bibliothèque de métal, et la silhouette de Callum, assis sur un tabouret, un sac de clémentines à côté de lui.\n\n« Tu es la troisième à poser des questions sur la sept », dit-il sans se retourner. « Les deux autres ont arrêté. »\n\nThea reste sur le seuil, la main sur la poignée froide. Il y a dans sa voix quelque chose de fatigué et de lucide, comme s’il avait déjà vu la fin de l’histoire et qu’il ne se souvenait plus très bien de la suite. Elle ne sait pas s’il la menace ou s’il la met en garde.\n\n« Qui étaient les deux autres ? » demande-t-elle.\n\n« Une étudiante de deuxième année, Éléonore Vale. Elle a disparu l’an dernier, sans prévenir personne. Et Marcus, le fils du gardien, qui a trouvé un papier dans un tiroir et qui n’est jamais revenu au travail. » Il épluche une clémentine lentement, en gardant la peau d’une seule pièce. « Ils avaient tous les deux le même regard que toi. »\n\nIl finit sa clémentine, pose la peau sur le bord du bureau, et lui explique, sans la regarder, que les donneurs de la table sept venaient presque tous de la gare de Waverley. Ils dormaient dans les recoins de la ville, sous les escaliers de la gare, dans les salles d’attente désertes, près des bouches de chaleur. Certains étaient connus des services sociaux, d’autres non. Un jour, on n’a plus revu certains d’entre eux. Personne n’a demandé où ils étaient passés. Le registre de la faculté indique un transfert vers « un essai clinique », avec une signature illisible.\n\n« Pourquoi me dire ça ? » demande Thea.\n\n« Parce que tu es descendue sans demander la permission. » Il sourit à peine. « Ça m’a plu. »\n\nIl lui raconte alors les nuits de l’hiver dernier. Il portait les corps jusqu’au monte-charge, et les papiers changeaient de main sans qu’il les signe. Il a cru un temps que c’était l’ordre normal des choses, une logistique de plus dans un hôpital qui manquait de tout. Puis il a vu une femme qu’il avait accompagnée à l’admission revenir au sous-sol, une trace de perfusion au poignet, les yeux ailleurs. Elle ne l’a pas reconnu. Il a compris qu’elle n’était pas venue pour un examen.\n\nThea l’écoute sans l’interrompre. Elle pense au nœud inversé, au silence de Marwick, à la façon dont Crane l’a regardée dans le couloir, comme on regarde une pièce qu’on n’a pas encore placée sur l’échiquier. Elle demande où sont les dossiers complets. Callum rit doucement, pour la première fois depuis qu’elle est arrivée.\n\n« Dans la tête de quelqu’un qui a intérêt à ce qu’ils restent là. Mais il y a un tiroir qui ferme mal. »\n\nIl se lève, prend la lampe, et l’emmène vers le fond de la salle, derrière les tiroirs de l’ancienne chambre froide. Le tiroir numéro sept est entrouvert, et une odeur de vieux papier sort par l’interstice. À l’intérieur, un carnet à la couverture usée, une enveloppe scellée à la cire, et une clé en laiton qui ne correspond à aucune serrure connue de la faculté.\n\nCallum ne la touche pas. « C’est à toi de décider si tu l’ouvres. Moi, je ne l’ai jamais fait. »\n\nDehors, la pluie reprend sur les toits de Marchmont. Thea sent le poids du carnet dans ses mains, et comprend qu’elle n’a plus le droit de reculer.';
+ST[2][1]='Callum l’emmène dans les étages du bas, là où les bâtiments anciens rejoignent la vieille chapelle. Les escaliers sentent la poussière et la cire d’abeille. Ils s’installent dans une salle d’archives qui n’a pas été ouverte depuis des années, une table couverte de rapports jaunis, deux chaises dépareillées et une lampe de bureau qui grésille. Thea pose le carnet sur la table et l’ouvre à la première page.\n\nL’écriture est serrée, régulière, presque géométrique. Ce n’est pas celle de Callum. Trois noms, trois dates, trois cicatrices décrites avec la précision d’une fiche d’anatomie. Dougie, Lorna, Ewan. À côté de chacun, le mot « essai », suivi d’un chiffre : une somme en livres, en espèces, remise à une personne dont le nom n’est jamais écrit en entier. Les initiales sont toujours les mêmes : un A, un S, puis un point.\n\n« C’est Éléonore qui a commencé ça, dit Callum. Elle a trouvé les noms avant moi, en fouillant le registre de la morgue pour une dissertation sur la mort et la société. Elle a fini par ne plus écrire de dissertation du tout. »\n\nIl connaît les visages. Dougie vendait des journaux près de la gare de Waverley, toujours le même coin, sous l’auvent de la boulangerie. Lorna, une femme d’une quarantaine d’années, avait pour habitude de s’asseoir sous l’horloge de la gare, un manteau bleu sur les épaules, et de compter les trains à voix haute. Ewan, le troisième, était un garçon d’une vingtaine d’années, retrouvé dans le canal de Union un matin de février, sans papiers, sans téléphone, avec une cicatrice fraîche sous les côtes que personne n’avait remarquée à l’époque.\n\n« Quand des gens comme eux disparaissent, la ville ne compte pas, dit Callum. Moi, je compte. Je les ai tous notés. »\n\nThea comprend alors que le carnet n’est pas une enquête. C’est un registre de deuil, tenu seul pendant des mois par un homme que tout le monde a cru coupable de quelque chose. Elle sent sa gorge se serrer, et se détourne pour cacher ses yeux. Dehors, une cloche sonne l’heure, lente et lointaine, et le son traverse les murs de pierre comme si la faculté entière respirait.\n\nLe téléphone de Callum vibre sur la table. Il regarde l’écran sans le toucher. Un message, sans nom d’expéditeur : « Le sixième te surveille. » Il range l’appareil dans la poche de sa blouse.\n\n« Éléonore disait toujours que le sixième n’était pas un étudiant, murmure-t-il. C’est un titre. Quelqu’un qui signe les copies, qui valide les résultats, qui décide qui passe et qui disparaît. »\n\nThea feuillette le carnet, page après page. Dans les dernières pages, une liste de noms, certains barrés, d’autres encerclés. Une date récente, celle de la veille. Un nom y est écrit deux fois, puis barré d’un trait net : le sien. À côté, un petit dessin : une clémentine épluchée en spirale, et une tasse de thé.\n\nElle relève la tête. Callum la regarde d’une façon qu’elle ne lui connaît pas encore, entre l’inquiétude et quelque chose qui ressemble à du soulagement.\n\n« Ils savent que je suis ici, dit-elle.\n\n— Oui. Depuis que tu as touché la table sept. » Il referme doucement le carnet et le pousse vers elle. « Alors la question n’est plus de savoir si tu es en danger. C’est de savoir ce que tu fais de ce que tu sais, et à qui tu le donnes. »\n\nAu fond de la salle, la lampe grésille, puis s’éteint. Dans l’obscurité, Thea entend seulement la respiration de Callum, et le bruit d’une clé qu’on pose sur du bois.';
+const BOOK_DEFAULT={"format": "hypatia-roman-1", "titre": "Ce qui bat encore", "auteur": "Hypatia", "resume": "Édimbourg, faculté de médecine. Thea Lennox découvre un corps opéré sans aucune trace au dossier.", "chapitres": [{"titre": "Table numéro sept", "texte": "Faculté de médecine d’Édimbourg, un mardi de novembre. Il pleut sur Teviot Row depuis l’aube, et les vitres de l’amphithéâtre sont embuées par la chaleur des corps. Ça sent le formol, la craie, le café froid et le savon bon marché des vestiaires. Thea Lennox s’assoit au troisième rang, comme toujours, son carnet ouvert à une page vierge et son stylo déjà à la main.\n\nElle rêve d’être chirurgienne depuis l’âge de dix ans, depuis le jour où un médecin de l’hôpital royal a recousu la main de son père après un accident de scie dans l’atelier de Leith. Son père réparait des horloges. Sa mère cousait des robes pour les mariées du quartier. Personne, dans la famille, n’avait jamais franchi la porte d’une faculté de médecine. Thea a obtenu sa place à force de nuits blanches, de fiches en couleurs et de répétitions devant le miroir de la salle de bain. Elle ne le raconte à personne. Ça lui évite d’avoir à répondre à la question suivante : et si tu échoues ?\n\nCe matin-là, l’équipe de travaux pratiques est appelée au sous-sol. Le professeur Marwick arrive en retard, un thé à la bergamote dans une tasse à fleurs, et il prend place devant la table numéro sept sans un mot d’excuse. Le corps est celui d’un homme d’une cinquantaine d’années, arrivé la veille de l’hôpital royal par le monte-charge de service. Les papiers sont en règle. Le nom est écrit sur l’étiquette : donneur anonyme, décès naturel, consentement signé.\n\nMarwick commence la leçon d’une voix lente. Cavité abdominale. Foie. Rate. Il décrit chaque organe comme on lit une liste de courses. Puis il s’arrête, au milieu d’une phrase, et les étudiants se penchent par réflexe. Sous les côtes gauches, une cicatrice fraîche, soignée, fermée par un fil de suture que personne n’a posé en salle d’opération. Un fil fin, noir, dont le nœud est inversé.\n\nThea connaît les points de Lister, les points en X, les points de matelas et les points en U, qu’elle a répétés sur des oranges pendant trois semaines. Celui-ci est différent. Le nœud est serré avec une précision qui ne ressemble à aucun geste d’étudiant, et une précision qui n’a pas été pratiquée sur un cadavre, mais sur quelqu’un de vivant, dans une pièce propre et bien éclairée.\n\nPriya, sa voisine de paillasse, se penche et chuchote : « Quelqu’un a opéré ce type avant sa mort. » Thea hoche la tête sans répondre. Marwick a entendu. Il pose sa tasse sur la table en acier, et son sourire ne bouge pas.\n\n« Les donneurs ont parfois des antécédents, dit-il. Des interventions anciennes, des prises en charge hors faculté. Ce n’est ni notre affaire ni la vôtre. Vous êtes ici pour apprendre à voir ce qui est là, pas ce qui n’y est pas. »\n\nIl referme le dossier, qu’il tenait ouvert à la page du registre. Thea voit le numéro de la table, l’heure, le tampon de l’hôpital royal. Elle les note dans son carnet, un par un, sans lever la tête. Elle ne l’avoue à personne, pas même à Priya, mais elle a déjà décidé de comprendre.\n\nEn remontant l’escalier, elle croise le tableau d’affichage où sont punaisés les résultats des travaux pratiques. Son nom figure en tête de liste, avec une note que personne d’autre n’a. Elle devrait être fière. Elle se sent seulement observée, comme si quelqu’un, quelque part au-dessus d’elle, avait lu la même chose qu’elle et attendait de voir ce qu’elle allait faire.\n\nDans le couloir, une odeur de bergamote flotte encore. Le professeur Crane, chirurgien de transplantation réputé, parle à voix basse avec Marwick devant la porte du service. Il se tourne vers Thea au moment où elle passe, et lui adresse un hochement de tête poli, presque paternel. Ses yeux restent un instant sur son carnet, comme s’il savait ce qu’elle venait d’écrire.\n\nLe soir, dans sa chambre de Marchmont, Thea relit ses notes à la lampe. Elle a noté la date, l’heure, le numéro de table, le tampon, et le nœud. Une phrase de Marwick lui revient, presque machinale : « Ce qui n’est pas dans le dossier n’existe pas. » Elle l’écrit à son tour en bas de la page, puis elle hésite, et ajoute en dessous : « Ce qui n’est pas dans le dossier a été effacé. Quelqu’un le voulait. »\n\nElle éteint la lampe, mais ne dort pas. À deux heures du matin, son téléphone vibre sur la table de nuit. Un numéro inconnu, aucun message. Elle regarde l’écran jusqu’à ce qu’il s’éteigne. Demain, elle devra choisir : aller voir le professeur, ce qui reviendrait à lui signaler qu’elle a remarqué, ou garder l’affaire pour elle, et chercher seule ce que personne ne veut lui montrer.", "choix": ["Signaler l’anomalie au professeur", "Garder ça pour toi et enquêter"], "issues": ["Le professeur te remercie froidement et classe l’affaire. Le lendemain, ta table de travaux pratiques a changé de place, et ton nom ne figure plus sur la liste du registre.", "Tu ne parles à personne. Le soir même, tu ouvres le registre des donneurs à la bibliothèque, en te cachant derrière une pile de manuels."]}, {"titre": "Le veilleur", "texte": "La morgue de la faculté ne ferme jamais tout à fait. La nuit, c’est Callum Reid qui la surveille : brancardier, ancien étudiant renvoyé pour une histoire de notes falsifiées, des cernes qui racontent des nuits blanches et des mots qu’on ne lui laisse pas dire. Il a des mains larges, une voix basse, et une façon de ne jamais regarder les gens en face quand il leur parle. Il ressemble à quelqu’un qui a cessé d’attendre qu’on lui fasse confiance.\n\nThea descend au sous-sol à minuit passé, en ayant pris soin de ne croiser personne dans l’escalier. La porte de la morgue est entrouverte. Une lampe à pied éclaire la salle carrelée, les tiroirs réfrigérés alignés comme une bibliothèque de métal, et la silhouette de Callum, assis sur un tabouret, un sac de clémentines à côté de lui.\n\n« Tu es la troisième à poser des questions sur la sept », dit-il sans se retourner. « Les deux autres ont arrêté. »\n\nThea reste sur le seuil, la main sur la poignée froide. Il y a dans sa voix quelque chose de fatigué et de lucide, comme s’il avait déjà vu la fin de l’histoire et qu’il ne se souvenait plus très bien de la suite. Elle ne sait pas s’il la menace ou s’il la met en garde.\n\n« Qui étaient les deux autres ? » demande-t-elle.\n\n« Une étudiante de deuxième année, Éléonore Vale. Elle a disparu l’an dernier, sans prévenir personne. Et Marcus, le fils du gardien, qui a trouvé un papier dans un tiroir et qui n’est jamais revenu au travail. » Il épluche une clémentine lentement, en gardant la peau d’une seule pièce. « Ils avaient tous les deux le même regard que toi. »\n\nIl finit sa clémentine, pose la peau sur le bord du bureau, et lui explique, sans la regarder, que les donneurs de la table sept venaient presque tous de la gare de Waverley. Ils dormaient dans les recoins de la ville, sous les escaliers de la gare, dans les salles d’attente désertes, près des bouches de chaleur. Certains étaient connus des services sociaux, d’autres non. Un jour, on n’a plus revu certains d’entre eux. Personne n’a demandé où ils étaient passés. Le registre de la faculté indique un transfert vers « un essai clinique », avec une signature illisible.\n\n« Pourquoi me dire ça ? » demande Thea.\n\n« Parce que tu es descendue sans demander la permission. » Il sourit à peine. « Ça m’a plu. »\n\nIl lui raconte alors les nuits de l’hiver dernier. Il portait les corps jusqu’au monte-charge, et les papiers changeaient de main sans qu’il les signe. Il a cru un temps que c’était l’ordre normal des choses, une logistique de plus dans un hôpital qui manquait de tout. Puis il a vu une femme qu’il avait accompagnée à l’admission revenir au sous-sol, une trace de perfusion au poignet, les yeux ailleurs. Elle ne l’a pas reconnu. Il a compris qu’elle n’était pas venue pour un examen.\n\nThea l’écoute sans l’interrompre. Elle pense au nœud inversé, au silence de Marwick, à la façon dont Crane l’a regardée dans le couloir, comme on regarde une pièce qu’on n’a pas encore placée sur l’échiquier. Elle demande où sont les dossiers complets. Callum rit doucement, pour la première fois depuis qu’elle est arrivée.\n\n« Dans la tête de quelqu’un qui a intérêt à ce qu’ils restent là. Mais il y a un tiroir qui ferme mal. »\n\nIl se lève, prend la lampe, et l’emmène vers le fond de la salle, derrière les tiroirs de l’ancienne chambre froide. Le tiroir numéro sept est entrouvert, et une odeur de vieux papier sort par l’interstice. À l’intérieur, un carnet à la couverture usée, une enveloppe scellée à la cire, et une clé en laiton qui ne correspond à aucune serrure connue de la faculté.\n\nCallum ne la touche pas. « C’est à toi de décider si tu l’ouvres. Moi, je ne l’ai jamais fait. »\n\nDehors, la pluie reprend sur les toits de Marchmont. Thea sent le poids du carnet dans ses mains, et comprend qu’elle n’a plus le droit de reculer.", "choix": ["Lui demander ce qu’il sait vraiment", "Fouiller les tiroirs pendant qu’il mange"], "issues": ["« L’une a eu peur. L’autre a eu une bourse. » Il te tend un quartier de clémentine, comme on scelle une trêve. Tu acceptes, et pour la première fois depuis le début, quelqu’un te parle sans mentir.", "Il te surprend au deuxième tiroir, soupire, et te donne la bonne clé. « Au moins, fais-le bien. » Tu sais maintenant qu’il ne t’empêchera pas de chercher, mais qu’il te surveille."]}, {"titre": "Ceux qu’on ne cherche pas", "texte": "Callum l’emmène dans les étages du bas, là où les bâtiments anciens rejoignent la vieille chapelle. Les escaliers sentent la poussière et la cire d’abeille. Ils s’installent dans une salle d’archives qui n’a pas été ouverte depuis des années, une table couverte de rapports jaunis, deux chaises dépareillées et une lampe de bureau qui grésille. Thea pose le carnet sur la table et l’ouvre à la première page.\n\nL’écriture est serrée, régulière, presque géométrique. Ce n’est pas celle de Callum. Trois noms, trois dates, trois cicatrices décrites avec la précision d’une fiche d’anatomie. Dougie, Lorna, Ewan. À côté de chacun, le mot « essai », suivi d’un chiffre : une somme en livres, en espèces, remise à une personne dont le nom n’est jamais écrit en entier. Les initiales sont toujours les mêmes : un A, un S, puis un point.\n\n« C’est Éléonore qui a commencé ça, dit Callum. Elle a trouvé les noms avant moi, en fouillant le registre de la morgue pour une dissertation sur la mort et la société. Elle a fini par ne plus écrire de dissertation du tout. »\n\nIl connaît les visages. Dougie vendait des journaux près de la gare de Waverley, toujours le même coin, sous l’auvent de la boulangerie. Lorna, une femme d’une quarantaine d’années, avait pour habitude de s’asseoir sous l’horloge de la gare, un manteau bleu sur les épaules, et de compter les trains à voix haute. Ewan, le troisième, était un garçon d’une vingtaine d’années, retrouvé dans le canal de Union un matin de février, sans papiers, sans téléphone, avec une cicatrice fraîche sous les côtes que personne n’avait remarquée à l’époque.\n\n« Quand des gens comme eux disparaissent, la ville ne compte pas, dit Callum. Moi, je compte. Je les ai tous notés. »\n\nThea comprend alors que le carnet n’est pas une enquête. C’est un registre de deuil, tenu seul pendant des mois par un homme que tout le monde a cru coupable de quelque chose. Elle sent sa gorge se serrer, et se détourne pour cacher ses yeux. Dehors, une cloche sonne l’heure, lente et lointaine, et le son traverse les murs de pierre comme si la faculté entière respirait.\n\nLe téléphone de Callum vibre sur la table. Il regarde l’écran sans le toucher. Un message, sans nom d’expéditeur : « Le sixième te surveille. » Il range l’appareil dans la poche de sa blouse.\n\n« Éléonore disait toujours que le sixième n’était pas un étudiant, murmure-t-il. C’est un titre. Quelqu’un qui signe les copies, qui valide les résultats, qui décide qui passe et qui disparaît. »\n\nThea feuillette le carnet, page après page. Dans les dernières pages, une liste de noms, certains barrés, d’autres encerclés. Une date récente, celle de la veille. Un nom y est écrit deux fois, puis barré d’un trait net : le sien. À côté, un petit dessin : une clémentine épluchée en spirale, et une tasse de thé.\n\nElle relève la tête. Callum la regarde d’une façon qu’elle ne lui connaît pas encore, entre l’inquiétude et quelque chose qui ressemble à du soulagement.\n\n« Ils savent que je suis ici, dit-elle.\n\n— Oui. Depuis que tu as touché la table sept. » Il referme doucement le carnet et le pousse vers elle. « Alors la question n’est plus de savoir si tu es en danger. C’est de savoir ce que tu fais de ce que tu sais, et à qui tu le donnes. »\n\nAu fond de la salle, la lampe grésille, puis s’éteint. Dans l’obscurité, Thea entend seulement la respiration de Callum, et le bruit d’une clé qu’on pose sur du bois.", "choix": ["Proposer de porter le carnet à la police", "Garder le carnet pour toi"], "issues": ["Callum secoue la tête. « La police a déjà eu ce dossier. Il a disparu de ses tiroirs. » Il te demande de réfléchir avant de bouger, et tu sens que sa confiance se joue sur ce choix.", "Tu glisses le carnet dans ton sac. Callum ne proteste pas, mais il te regarde partir comme si c’était la pire des décisions possibles."]}, {"titre": "Points de suture", "texte": "Le lendemain, Thea arrive à la faculté avant l’aube. Le couloir du service de chirurgie est désert, la lumière des néons vacille, et le bruit de ses pas résonne contre les carrelages. Elle a emporté le carnet et la clé dans la doublure de son manteau. Elle a mis deux heures à décider de venir, et une seule seconde à regretter de l’avoir fait.\n\nCrane la reçoit dans son bureau vitré. Il a sorti deux tasses et une bouteille de whisky de malt, un luxe qu’aucun étudiant ne se permet. Il est charmant, attentif, il parle du métier comme d’une vocation et des patients comme d’une dette. Puis il pose sur la table une fiche d’admission, celle d’un homme appelé Dougie, et il demande à Thea si elle reconnaît l’écriture.\n\n« C’est la vôtre », répond-elle. C’est vrai. Elle a rempli ce formulaire il y a deux semaines, pour un stage à l’hôpital, sans jamais le signer.\n\nLe sourire de Crane ne bouge pas. « Vous avez un œil, mademoiselle Lennox. Un œil qui ne s’arrête jamais. C’est rare. Je voudrais que vous le mettiez à mon service. »\n\nIl lui propose de devenir sa chirurgienne attitrée, de la faire entrer au bloc des transplantations, de lui ouvrir les portes qui restent fermées aux étudiants. En échange, il ne demande que son silence. Thea sent la proposition glisser comme un fil dans une plaie, lentement, sans douleur, et elle comprend qu’il attend sa réponse depuis le début de la conversation.", "choix": ["Lui raconter ce que tu as remarqué sur le nœud", "Lui dire que ça ne te regarde pas et t’en aller"], "issues": ["« Un nœud inversé, dit-elle. Je l’ai vu aux travaux pratiques, sur le corps numéro sept. » Callum ferme les yeux. Pour la première fois, il te raconte une partie de la vérité sur Crane.", "Tu remballes ton matériel. « Tu n’as pas besoin de moi », dis-tu. Il répond doucement : « Ça, c’est ce que tu crois. » Tu sors dans la pluie, et tu n’es plus sûre de rien."]}, {"titre": "Le maître", "texte": "Thea rentre à Marchmont avec la tête qui tourne. Elle prépare du thé qu’elle ne boit pas, et relit les notes de son carnet, cherchant une faille dans le discours de Crane. Il y en a une : le nom de Dougie figure sur la fiche, mais la date de naissance est fausse de trois ans. Quelqu’un a préparé ce dossier à la hâte, ou bien quelqu’un voulait qu’on le lise sans le lire vraiment.\n\nLe lendemain, son badge d’accès au bloc ne fonctionne plus. Une secrétaire, gênée, lui tend une enveloppe : l’internat de chirurgie est suspendu, « pour raisons administratives », et sa place de travaux pratiques a été transférée à un autre étudiant. Priya la retrouve dans le couloir, les yeux rouges. « Ils disent que tu as triché sur les anatomies. Personne ne croit ça, mais personne ne dit le contraire non plus. »\n\nThea comprend que son refus a déjà été compté. Elle sait qu’elle peut encore parler à quelqu’un d’extérieur à la faculté, quelqu’un qui n’a pas de comptes à rendre à Crane. Elle pense à Callum, à son carnet, aux noms barrés, à la clé de laiton qu’elle n’a pas encore essayée.\n\nElle descend au sous-sol une dernière fois. Le tiroir sept est refermé, mais la clé tourne. Dans une boîte en fer, sous des rapports de la morgue, elle trouve une liste de patients transférés vers une clinique privée derrière Leith, avec le nom d’une fondation et une adresse. Elle prend une photo de chaque page avec son téléphone, puis remet tout en place.\n\nCallum l’attend dehors, sous l’auvent de l’entrée des pompes funèbres. Il n’a plus de clémentine. Il fume une cigarette roulée, ce qu’elle ne lui a jamais vu faire. « Tu as trouvé l’adresse, dit-il. Je le savais. Il ne peut pas tout cacher, il est trop fier de ses classements. »", "choix": ["Accepter le poste pour l’observer de près", "Refuser net et quitter le bloc"], "issues": ["Elle accepte, sourit, remercie. Le soir, elle recopie son planning et ses codes d’accès. Elle apprend vite à mentir, et elle s’en étonne elle-même.", "Elle refuse. « Dommage », dit Crane. Le lendemain, son badge d’accès au bloc ne fonctionne plus, et une lettre de la faculté l’attend dans sa boîte."]}, {"titre": "La clinique", "texte": "La clinique est une maison de pierre grise, fermée depuis des années, derrière un mur couvert de lierre. Les grilles sont rouillées, mais le portail latéral a été forcé récemment, et une lumière faible brille au deuxième étage. Thea et Callum entrent par une fenêtre de la cuisine. L’odeur est là tout de suite : désinfectant, poussière, et quelque chose de plus doux qu’elle ne veut pas identifier.\n\nIls montent l’escalier de service, marche après marche, sans parler. Au premier étage, une porte est entrouverte. Dans la chambre, une femme est allongée, branchée à des perfusions, les yeux mi-clos. Elle murmure des prénoms : Dougie, Lorna, Ewan. Thea reconnaît le dernier nom : c’est celui du garçon retrouvé dans le canal.\n\nCallum tombe à genoux près du lit, la main sur la barrière métallique. Il reste ainsi plusieurs secondes sans rien dire. Puis il prend la main de la femme, et elle ouvre les yeux, un peu plus. « Tu es revenu », souffle-t-elle.\n\nThea voit le moniteur cardiaque, les pompes, la fiche accrochée au pied du lit : un nom, une date, une posologie qui ne correspond à aucun traitement connu. Elle sort son téléphone pour photographier tout ça, mais la lumière des phares balaie soudain les vitres. Quelqu’un frappe à la porte de service, deux coups secs.\n\n« Pars, dit Callum. Ils me croiront coupable. Pas toi. »\n\nIl la pousse vers la fenêtre. Sa main tremble dans la sienne, et elle sent qu’il a peur pour elle, plus que pour lui-même.", "choix": ["Rester et témoigner avec lui", "Partir par la fenêtre et prévenir quelqu’un"], "issues": ["Tu restes. Quand les hommes entrent, tu poses ton téléphone sur la table, enregistrement lancé, et tu dis à voix haute ce que tu as vu. Ils hésitent.", "Tu sautes dans le jardin humide. Ton téléphone vibre : un message anonyme, « Il ment. Ne le crois pas ». Tu ne sais plus à qui faire confiance."]}, {"titre": "La garde à vue", "texte": "On accuse Callum. Son badge a été scanné dans la clinique, ses notes sont retrouvées dans la poubelle de l’amphithéâtre, et une clémentine épluchée est découverte sur la table sept, comme un aveu. Au commissariat de Gayfield Square, la lumière est trop blanche et l’air sent le café brûlé.\n\nThea est convoquée comme témoin. Elle raconte la visite, sans mentionner le carnet ni la clé, ce qui lui coûte une nuit. Les inspecteurs notent tout, sans la regarder vraiment. Un homme en costume sombre entre dans la salle d’attente : Crane. Il serre la main du policier, sourit à Thea comme à une élève qui a bien travaillé, puis il lui propose un marché à voix basse.\n\nSon silence contre une place d’internat, une recommandation qui ouvrirait toutes les portes d’Écosse, et l’oubli de la clinique. « Vous avez jusqu’à l’aube, dit-il. Je vous laisse réfléchir. Vous êtes une femme raisonnable. »\n\nDans le couloir, elle entend Callum crier son nom à travers une porte, puis le silence. Elle a jusqu’à l’aube pour choisir entre la carrière qu’elle a toujours voulue et l’homme qui a peut-être tout perdu pour la vérité. Elle sort son téléphone, où ses photos sont enregistrées, et elle reste debout dans le couloir à regarder l’écran.", "choix": ["Choisir Callum et livrer les carnets", "Faire semblant d’accepter le marché de Crane"], "issues": ["Elle pose les carnets sur le bureau de l’inspecteur. Sa réputation vacille, son nom est dans les journaux. Mais pour la première fois, elle respire librement.", "Elle serre la main de Crane. Dans sa poche, son téléphone enregistre encore. Crane, lui, sourit comme quelqu’un qui a déjà gagné."]}, {"titre": "Ce qui bat encore", "texte": "La femme de la clinique témoigne, et la voix de Dougie figure sur l’enregistrement de Thea. Crane est arrêté à la sortie de l’hôpital, sans un mot, les mains dans le dos. La presse parle d’un scandale de recherche, d’un essai clinique non déclaré, d’une fondation fantôme. Le nom de Marwick apparaît aussi, à la fin d’un article court, en bas de page.\n\nAu matin, la cellule de Callum est vide. Personne ne sait comment il est sorti. Sur la table sept de l’amphithéâtre, on trouve une clémentine épluchée et un mot tracé à la main : « Il y en avait d’autres avant nous. Londres. Ne me suis pas. »\n\nThea regarde les horaires des trains à la gare de Waverley, sous l’horloge où Lorna comptait autrefois les départs. Puis elle regarde le carnet, la clé, et la carte de l’Écosse. La vérité n’est pas finie, elle ne l’a jamais été. Le train pour Londres part dans quarante minutes. Fin du tome I.\n\nElle n’a pas encore décidé. Elle sait seulement qu’on ne referme pas un registre de deuil sans en tourner la dernière page.", "choix": ["Prendre le train pour Londres", "Rester à Édimbourg et chercher la suite ici"], "issues": ["Tu montes dans le train, le carnet serré contre toi. Le paysage défile, et tu as la certitude que le tome II commence maintenant.", "Tu restes. Sur le registre de la morgue, une dernière ligne t’attend, écrite à l’encre verte, avec ton nom."]}, {"titre": "Euston, Londres", "texte": "Euston, à Londres. La gare est immense, bruyante, pleine de voyageurs pressés qui ne regardent personne. Thea descend du train avec un sac de voyage et le carnet dans la doublure de son manteau. Elle n’a pas dormi depuis Édimbourg, et chaque visage qu’elle croise lui semble familier, puis étranger, puis suspect.\n\nCallum n’est pas là. Il n’a laissé qu’un numéro, griffonné sur un ticket de métro, et une consigne : demander une chambre au Bloomsbury Hotel, sous le nom de Vale. Thea hésite longtemps devant le guichet. Puis elle prend le métro, comme une étudiante qui rentre chez elle, et s’arrête à Russell Square.\n\nL’hôtel est un bâtiment de briques rouges, discret, aux fenêtres hautes. Le réceptionniste regarde son passeport, puis son visage, et lui tend une clé sans un mot. Dans la chambre, sur le lit, un enveloppe kraft attend. À l’intérieur, une photo de classe, de l’an dernier, à la faculté d’Édimbourg. Éléonore Vale, au premier rang, sourit à côté d’un homme dont le visage a été griffonné à l’encre.\n\nAu dos, une écriture serrée : « Le Collège royal garde les registres des donneurs depuis 1848. Les vrais. »", "choix": ["Suivre la piste du Bloomsbury", "Rentrer à Édimbourg aussitôt"], "issues": ["Tu suis l’enveloppe jusqu’à l’hôtel. Le réceptionniste sait déjà ton nom, et il te laisse passer sans question.", "Tu reprends le train du soir. Callum ne répond pas à ton message, mais une lettre t’attend à la gare, sans signature."]}, {"titre": "Le Collège royal", "texte": "Le Collège royal de chirurgie se trouve à Lincoln’s Inn Fields, dans un bâtiment de pierre aux colonnes noircies par la suie. Thea s’y présente le lendemain matin avec une lettre de recommandation qu’elle a écrite elle-même, et qu’un bibliothécaire accepte sans poser de questions. Il la conduit dans une salle de consultation des archives, où des registres en cuir attendent sur des pupitres de chêne.\n\nElle trouve les donneurs d’Édimbourg à la page du mois de février : Dougie, Lorna, Ewan, et d’autres noms qui n’ont jamais figuré dans les dossiers de la faculté. Chaque ligne porte un numéro de protocole, une date, et la signature de Crane, suivie d’un code à trois lettres : A.S.P.\n\nLe code revient dans un autre registre, plus ancien, celui d’une clinique privée de Harley Street, fermée en 2019. Le même code. Les mêmes dates. Une fondation, la Heriot Trust, dont le siège était à Édimbourg et dont les fonds venaient d’un groupe pharmaceutique basé à Genève.\n\nThea prend des photos de chaque page, les mains tremblantes. Quelqu’un derrière elle tousse doucement. Elle se retourne : un homme âgé, costume gris, lunettes cerclées, la regarde sans menace. « Vous avez trouvé ce que personne ne cherche, mademoiselle Lennox. Il faut être prudente. Les archives ne protègent que ceux qui n’en ont pas besoin. »", "choix": ["Copier les registres à la main", "Photographier les pages et partir"], "issues": ["Tu copies chaque ligne, lentement, au crayon. Le bibliothécaire te laisse faire, comme s’il attendait cela depuis longtemps.", "Tu photographies tout en deux minutes, puis tu sors dans la lumière. Une voiture noire te suit jusqu’à Holborn."]}, {"titre": "Hugh Ashby", "texte": "L’homme aux lunettes s’appelle Hugh Ashby. Il dit être le fils du chirurgien qui a fondé la clinique de Harley Street, et il affirme avoir quitté la profession après avoir découvert ce que faisait son père. Il ne demande rien. Il offre seulement un café dans une cafétéria du Collège, sur une table près de la fenêtre où la lumière tombe en biais.\n\n« Éléonore est venue me voir le mois dernier, dit-il. Elle avait peur, mais elle était décidée. Elle m’a dit que vous viendriez, un jour, avec le carnet. Elle m’a demandé de vous protéger si vous arriviez avant elle. »\n\nThea sent son cœur s’emballer. « Elle est vivante ?\n\n— Elle était vivante jeudi dernier. » Hugh pose sa tasse et sort une clé de sa poche : une clé de laiton identique à celle du tiroir sept. « Vous avez déjà la moitié. L’autre est au bloc de la clinique, dans le coffre d’un service qui n’existe plus. »\n\nIl lui explique le reste à voix basse. Le groupe pharmaceutique finance les essais, la fondation les couvre, et les hôpitaux écossais reçoivent des subventions en échange de quotas de patients. Les donneurs ne sont jamais des volontaires. Ils sont des dettes, des noms sur une liste, des corps que personne ne réclamera.\n\n« Crane n’est pas le cerveau, dit Hugh. Il est le bras. Le cerveau signe les copies. Et il est à Édimbourg, en ce moment, à la faculté. »", "choix": ["Accepter la clé et son aide", "Garder la clé pour toi"], "issues": ["Tu prends la clé. Hugh te donne une adresse à Édimbourg : un bâtiment fermé, où le coffre attend.", "Tu gardes la clé. Hugh sourit, sans colère. « Vous avez raison de vous méfier de moi. Éléonore aussi. »"]}, {"titre": "Gare de Waverley", "texte": "Thea reprend le train de nuit pour Édimbourg. Elle ne dort pas. Elle repense au carnet, à la clé, à la photo d’Éléonore souriante, à la phrase de Callum : « Quelqu’un qui signe les copies. » Au petit matin, la gare de Waverley est grise, humide, et l’horloge marque six heures moins dix.\n\nCallum l’attend sous l’horloge, exactement là où Lorna comptait les trains. Il n’est pas seul. Derrière lui, une femme aux cheveux noirs, un manteau bleu trop grand, tient une tasse de thé fumante. Elle se présente simplement : Éléonore Vale.\n\nElle est plus mince que sur la photo, les mains marquées par la fatigue, mais son regard est net. « Tu as trouvé le registre, dit-elle à Thea. Maintenant il faut décider de la suite. Parce que Crane n’a plus rien à perdre, et le sixième n’est pas encore venu. »\n\nLe haut-parleur annonce un train pour Glasgow. Dans la foule, un homme en manteau sombre s’arrête, regarde leur petit groupe, puis tourne les talons sans un mot. Thea reconnaît la démarche. Elle sent la clé tiède contre sa paume.\n\nÉléonore prend le carnet, l’ouvre à la dernière page, et montre une liste de noms : des étudiants, des médecins, des policiers. Au bas de la liste, une ligne unique, soulignée deux fois : Marwick, Crane, et un nom que Thea ne connaît pas encore. Le nom du sixième.\n\n« Il est déjà dans la faculté, murmure Éléonore. Il attend de savoir qui tu vas protéger. »\n\nFin du tome I. Le tome II commencera par ce nom.", "choix": ["Suivre Éléonore au bloc", "Confier le carnet à la police"], "issues": ["Tu suis Éléonore. Le bloc est un bâtiment fermé derrière la chapelle, où tout a commencé.", "Tu tends le carnet à l’inspecteur Ross. Il le prend sans un mot, et tu sens que cela ne suffit pas."]}]};
+const effort=()=>Object.keys(S.story.w).length+S.story.c+S.ctl.reduce((a,s)=>a+s.ch.reduce((b,c)=>b+c.r.length,0),0),pts=()=>effort()*10+(S.story.pts||0),open_=()=>Math.min(ST.length,1+Math.floor(pts()/30)),need=()=>`${pts()} deniers. `+(open_()<ST.length?`Encore ${30-pts()%30} pour briser le prochain sceau.`:'Tous les sceaux du tome I sont brisés.');
+const V=[
+()=>{day=iso();const q=quotes[new Date().getDate()%quotes.length],now=new Date().getHours()*60+new Date().getMinutes(),nx=schedule(day).find(b=>b[1]>now),p=pts(),ch=S.ctl.flatMap(s=>s.ch),week7=S.sport.log?.filter(s=>s.d>add(day,-7)).length||0,read=S.lect.books.filter(b=>b.fin).length;
+ return `<div class="hud"><div class="coin"><span class="lbl">Deniers</span><b>${p}</b><div class="bar"><i style="width:${open_()<ST.length?(p%30)/30*100:100}%"></i></div><small>${need()}</small></div><div class="tiles">${[[1,ch.filter(c=>c.ok).length+'/'+ch.length,'chapitres'],[4,dueErr(day).length,'erreurs à revoir'],[11,read,'livres lus'],[10,week7,'sport 7 j']].map(([t,v,l])=>`<button data-a="tab" data-x="${t}"><b>${v}</b><span>${l}</span></button>`).join('')}</div><div class="quick">${btn('tab','QCM',4,'go')}${btn('tab','Lire le chapitre '+open_(),13,'go')}</div></div><div class="dash"><div class="box"><h3>Aujourd’hui</h3>${nx?`<p>À suivre : <b>${hm(nx[0])}</b> · ${E(nx[2])}</p>`:''}${jlist()}</div><div class="box"><h3>Mon programme du jour</h3>${prog()}</div></div><div class="box arch"><q>${E(q[0])}</q><br><small>${q[1]}</small></div>${['manuscrit','statues','machine'].map(n=>`<img class="melt" alt="" src="img/${n}.jpg">`).join('')}${S.photos.map(id=>`<img class="melt" alt="" src="${src(id)}">`).join('')}`},
+()=>S.ctl.map((s,i)=>{const n=s.ch.filter(c=>c.ok).length;return `<div class="box"><h3>${['Mathematica','Physica','Biologia','Chymia'][i]}<br><small>${M[i]}</small></h3><progress value="${n}" max="${s.ch.length||1}"></progress><div class="row"><small class="g">${n} sur ${s.ch.length} maîtrisés</small><label>Contrôle le <input type="date" data-a="exam" data-x="${i}" value="${s.exam}"></label></div>${s.ch.map((c,k)=>`<div class="row"><div class="g">${chk('ok',c.ok,c.n,i+','+k)}</div>${c.j?`<small>vu ${fr(c.j)}</small>`:btn('vu','Vu aujourd’hui',i+','+k)}${btn('del','×',i+','+k)}</div>`).join('')}<div class="row"><input class="g" id="new${i}" placeholder="Nouveau chapitre">${btn('addch','Ajouter',i)}</div></div>`}).join(''),
+()=>cal()+`<div class="box"><h3>${fr(day)}${FER[day]?` · ${FER[day]}`:''}</h3>${prog()}</div><p><small>Tes cours comptent comme du travail : 10 min de pause toutes les 50 min. Le programme commence à la rentrée, le 4 janvier.</small></p>`,
+()=>`<div class="box"><div id="clock"></div><p id="phase" style="text-align:center"></p><div class="row">${btn('start',T.end?'Mettre en pause':'Démarrer','','go')}${btn('reset','Réinitialiser')}<label>Travail <input type="number" min="1" data-a="w" value="${S.chrono.w}" style="width:75px"></label><label>Pause <input type="number" min="1" data-a="p" value="${S.chrono.p}" style="width:75px"></label></div></div><div class="box"><h3>Objectifs de la session</h3>${S.chrono.goals.map((g,n)=>`<div class="row"><div class="g">${chk('goal',g.ok,g.t,n)}</div>${btn('delgoal','×',n)}</div>`).join('')}<div class="row"><input class="g" id="goal" placeholder="Ex. : refaire 3 équations">${btn('addgoal','Ajouter')}</div></div>`,
+()=>{const c=S.cours.find(c=>c.id===gen.c)||S.cours[0],parts=c?Math.ceil(c.len/MAX):0;return `<div class="box"><h3>Importer des QCM</h3><p><small>Fichier .json créé par Claude, avec les champs « titre » et « questions » (q, choix, reponse, explication).</small></p><input type="file" id="qimp" accept=".json,application/json"></div>`+(S.lib.length?`<div class="box"><h3>Mes séries</h3>${library(S.lib)}</div>`:'')},
+()=>[...quotes,...S.cit.map(t=>[t,'Ajoutée par toi'])].map(q=>`<div class="box"><q>${E(q[0])}</q><br><small>${E(q[1])}</small></div>`).join('')+`<div class="row"><input class="g" id="cit" placeholder="Une phrase qui te porte">${btn('addcit','Ajouter')}</div>`,
+()=>`<div class="box"><textarea id="entry" placeholder="Cher journal…"></textarea><div class="row">${btn('write','Enregistrer')}</div><small>${E(busy)} Ton journal reste sur cet appareil.</small></div>`+S.journal.map((e,n)=>`<div class="box"><small>${fr(e.d)}</small><p class="pre">${E(e.t)}</p>${e.a?`<p class="pre"><i>${E(e.a)}</i></p>`:''}${btn('delj','Supprimer',n)}</div>`).reverse().join(''),
+()=>S.chat.map(m=>`<div class="box pre"><small>${m.role==='user'?'Toi':'Claude'}</small><br>${E(m.content)}</div>`).join('')+`<textarea id="ask" placeholder="Ta question de cours"></textarea><div class="row">${btn('send','Demander à Claude','','go')}${btn('clear','Effacer la conversation')}</div><small>${E(busy)}</small>`,
+()=>{const P=['Fajr (aube)','Dhuhr (midi)','Asr (après-midi)','Maghrib (coucher du soleil)','Isha (nuit)'],p=S.foi.p||{},today=p[iso()]||{},goal=S.foi.goal||1,cnt=d=>Object.values(p[d]||{}).filter(Boolean).length;return `<div class="box arch"><h3>Mes prières · ${fr(iso())}</h3><p>Un pas à la fois. Mon objectif du moment : ${btn('goalm','−')} <b>${goal}</b> ${btn('goalp','+')} par jour</p>${P.map((n,k)=>chk('pr',today[k],n,k)).join('')}<p><small>Vérifie les horaires du jour auprès de ta mosquée.</small></p></div><div class="box"><h3>Ma progression sur 14 jours</h3><div class="bars">${[...Array(14)].map((_,n)=>`<i style="height:${cnt(add(iso(),n-13))*20}%" title="${fr(add(iso(),n-13))} : ${cnt(add(iso(),n-13))}/5"></i>`).join('')}</div><p>${Object.keys(p).filter(d=>cnt(d)>=goal).length} jour(s) avec l’objectif atteint.</p></div><div class="box"><h3>Apprendre pas à pas</h3>${['Apprendre les ablutions (wudu)','Apprendre Al-Fatiha','Apprendre les gestes de la prière','Faire une première prière entière','Tenir une prière par jour pendant une semaine'].map((t,n)=>chk('step',S.foi.steps?.[n],t,n)).join('')}<textarea data-a="note" placeholder="Mes invocations, mes questions, mon ressenti">${E(S.foi.note)}</textarea></div>`},
+()=>{const l=S.sport.log||[];return `<div class="box"><h3>Ma séance du jour</h3><div class="row">${sel('sk',sport.k,['Renforcement','Cardio','Pilates','Yoga','Danse','Marche','Étirements','Autre'].map(x=>[x,x]))}<input type="number" data-a="sm" placeholder="min" value="${sport.m}" style="width:90px"></div><input data-a="sv" placeholder="Titre ou lien de la vidéo (facultatif)" value="${E(sport.v)}" style="width:100%"><div class="row">${btn('addsport','J’ai fait ma séance','','go')}</div></div><div class="box"><h3>Mes séances</h3><p>${l.filter(s=>s.d>add(iso(),-7)).length} en 7 jours · ${l.length} au total</p>${l.map((s,n)=>`<div class="row"><span class="g">${fr(s.d)} · ${E(s.k)}${s.m?` · ${E(s.m)} min`:''}<br><small>${/^https:\/\/\S+$/.test(s.v)?`<a href="${E(s.v)}" target="_blank" rel="noopener" style="color:inherit">Revoir la vidéo</a>`:E(s.v)}</small></span>${btn('delsport','×',n)}</div>`).reverse().join('')}</div>`},
+()=>{const B=S.lect.books,card=(b,n)=>`<div class="box"><h3>${E(b.t)}</h3><small>${E(b.a)}${b.fin?` · terminé le ${fr(b.fin)}`:''}</small><progress value="${b.page}" max="${b.total||1}"></progress><div class="row">Page <input type="number" data-a="bp" data-x="${n}" value="${b.page}" style="width:90px"> sur <input type="number" data-a="bt" data-x="${n}" value="${b.total||''}" style="width:90px"><b>${b.total?Math.round(b.page*100/b.total)+' %':''}</b></div><textarea data-a="bn" data-x="${n}" placeholder="Mes impressions, passages à retenir">${E(b.note)}</textarea>${btn('delbook','Retirer',n)}</div>`,all=B.map((b,n)=>[b,n]),years=B.filter(b=>b.fin&&b.fin.startsWith(iso().slice(0,4))).length;
+ return `<div class="box">${[0,1].map(n=>chk('read',S.lect.d[iso()]?.[n],['Lecture du matin','Lecture du soir'][n],n)).join('')}<p>${years} livre(s) terminé(s) en ${iso().slice(0,4)}.</p></div><div class="box"><h3>Ajouter un livre</h3><input data-a="nt" placeholder="Titre" value="${E(book.t)}" style="width:100%"><input data-a="na" placeholder="Auteur" value="${E(book.a)}" style="width:100%"><input type="number" data-a="np" placeholder="Nombre de pages" value="${book.p}" style="width:100%"><div class="row">${btn('addbook','Ajouter à ma bibliothèque','','go')}</div><small>${E(busy)}</small></div>`+all.filter(x=>!x[0].fin).map(x=>card(...x)).join('')+(all.some(x=>x[0].fin)?'<h2>Lus</h2>'+all.filter(x=>x[0].fin).map(x=>card(...x)).join(''):'')},
+()=>'<p>Début à la rentrée, le 4 janvier. Samedi : test blanc de 40 questions. Dimanche : relecture, sans nouveau chapitre. Date du concours à confirmer sur mesetudes.be/concoursmd.</p>'+WK.map(w=>`<div class="box" ${w===week(iso())?'style="border-width:4px"':''}><h3>${w.d>='2027-05'?'À partir du':'Semaine du'} ${fr(w.d)}${w.d<'2027-01-04'?' (vacances)':''}</h3>${w.n.map((n,i)=>`<div>${M[i]} : ${E(n)}</div>`).join('')}</div>`).join(''),
+()=>`<div class="box"><p>Choisis des photos de ton mood board : bibliothèques, pierre, bougies, planches d’anatomie. Elles habillent la porte d’entrée et le haut de chaque page.</p><input type="file" id="photos" accept="image/*" multiple></div><div class="grid">${S.photos.map((id,n)=>`<div><img alt="" src="${src(id)}">${btn('delph','Retirer',n)}</div>`).join('')}</div>`,
+()=>`<div class="box"><p>30 deniers ouvrent un chapitre. Créneau coché, révision J ou session de chrono : 10. Bonne réponse à un QCM ou erreur corrigée : 2. Sans-faute : 10 de plus.</p><small>${need()}</small></div>`+ST.slice(0,open_()).map((c,n)=>{const p=S.story.c2?.[n];return `<div class="box roman"><h3>${n+1}. ${c[0]}</h3><p>${c[1]}</p>${c[2]?(p==null?c[2].map((o,k)=>btn('choix',o,n+','+k)).join(' '):`<p><i>${c[3][p]}</i></p>`):''}</div>`}).reverse().join(''),
+()=>{const l=S.err.filter(e=>e.next<=iso()||seen[e.q]!=null);return `<div class="box"><p>Chaque erreur revient à J+1, J+3, J+7, J+14 et J+30. Une nouvelle faute la ramène au début.</p><small>${S.err.length} erreur(s) dans le cahier, ${dueErr(iso()).length} à revoir aujourd’hui.</small></div>`+l.map(e=>{const n=S.err.indexOf(e),a=seen[e.q];return `<div class="box"><b>${E(e.q)}</b>${e.choix.map((c,k)=>`<div class="row">${btn('epick',E(c),n+','+k,a===k?'on':'')}</div>`).join('')}${a!=null?`<p>${e.choix.length?(e.choix[a]===e.reponse?'Juste. ':'Pas encore. '):''}<b>Réponse : ${E(e.reponse)}</b><br>${E(e.explication)}</p><small>Retour prévu le ${fr(e.next)}</small>`:e.choix.length?'':`<textarea placeholder="Ta réponse"></textarea>${btn('esee','Voir la correction',n)}`}${a===-1?`<div class="row">${btn('eok','J’avais juste',n)}${btn('eko','Encore faux',n)}</div>`:''}</div>`}).join('')},
+()=>{if(reading){const {c,text,page}=reading,n=Math.ceil(text.length/6000);return `<div class="row">${btn('back','‹ Mes cours')}${btn('mkq','Faire un QCM',c.id,'go')}</div><div class="box"><h3>${E(c.t)}</h3><p class="pre">${E(text.slice(page*6000,(page+1)*6000))}</p><div class="row">${btn('pg','‹',-1)}<small class="g">page ${page+1} sur ${n}</small>${btn('pg','›',1)}</div></div>${S.lib.some(s=>s.cid===c.id)?`<div class="box"><h3>Ses QCM</h3>${library(S.lib.filter(s=>s.cid===c.id))}</div>`:''}`}
+ return `<div class="box"><h3>Ajouter un cours</h3><input type="file" id="file" accept=".pdf,.docx,.txt,.md"><input data-a="dt" placeholder="Titre du cours" value="${E(draft.t)}" style="width:100%"><div class="row">${sel('dm',draft.m,M.map((m,i)=>[i,m]))}<input class="g" data-a="dc" list="chs" placeholder="Chapitre" value="${E(draft.ch)}"><datalist id="chs">${S.ctl[draft.m].ch.map(c=>`<option value="${E(c.n)}">`).join('')}</datalist></div><textarea data-a="course" placeholder="Ou colle ton cours ici" ${draft.text.length>60000?'readonly':''}>${E(draft.text.length>60000?draft.text.slice(0,3000)+'…':draft.text)}</textarea>${chk('dl',draft.learn,'Appris aujourd’hui : lancer les J')}${btn('addc','Ranger ce cours','','go')}<br><small>${E(busy)}</small></div>`+M.map((m,i)=>{const l=S.cours.filter(c=>c.m===i);return l.length?`<div class="box"><h3>${m}</h3>${l.map(c=>`<div class="row"><span class="g">${E(c.t)}<br><small>${E(c.ch)}</small></span>${btn('read','Lire',c.id,'go')}${btn('mkq','QCM',c.id)}${btn('delc','×',c.id)}</div>`).join('')}</div>`:''}).join('')}];
+const rn=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((s,[v,c])=>{while(n>=v){s+=c;n-=v}return s},'');
+function roma(t){const d=t.getDate(),m=t.getMonth(),N=['Ian.','Feb.','Mart.','Apr.','Mai.','Iun.','Iul.','Aug.','Sept.','Oct.','Nov.','Dec.'],no=[2,4,6,9].includes(m)?7:5,id=no+8,av=(n,x)=>n===2?'pridie '+x:`a.d. ${rn(n)} ${x}`;
+ const j=d===1?'Kalendis '+N[m]:d<no?av(no-d+1,'Non. '+N[m]):d===no?'Nonis '+N[m]:d<id?av(id-d+1,'Id. '+N[m]):d===id?'Idibus '+N[m]:av(new Date(t.getFullYear(),m+1,0).getDate()-d+2,'Kal. '+N[(m+1)%12]);
+ return ['☉\uFE0E Dies Solis','☽\uFE0E Dies Lunae','♂\uFE0E Dies Martis','☿\uFE0E Dies Mercurii','♃\uFE0E Dies Iovis','♀\uFE0E Dies Veneris','♄\uFE0E Dies Saturni'][t.getDay()]+' · '+j+' · '+rn(t.getFullYear()+753)+' A.U.C.'}
+const EPI=[['Nulla dies sine linea','Pas un jour sans une ligne'],['Labor omnia vincit improbus','Un travail acharné vient à bout de tout'],['Carpe diem','Cueille le jour'],['Tempus fugit','Le temps fuit'],['Repetitio est mater studiorum','La répétition est la mère des études'],['Verba volant, scripta manent','Les paroles s’envolent, les écrits restent'],['Nosce te ipsum','Connais-toi toi-même'],['Docendo discimus','On apprend en enseignant'],['Gutta cavat lapidem','La goutte creuse la pierre'],['Mens sana in corpore sano','Un esprit sain dans un corps sain'],['Otium sine litteris mors est','Le loisir sans les lettres est une mort'],['Festina lente','Hâte-toi lentement'],['Ars longa, vita brevis','L’art est long, la vie est brève'],['Amor vincit omnia','L’amour triomphe de tout'],['Errare humanum est, perseverare diabolicum','L’erreur est humaine, s’obstiner est diabolique'],['Scientia potentia est','Le savoir est un pouvoir'],['Ludus docet','Le jeu enseigne']];
+const dueErr=d=>S.err.filter(e=>d===iso()?e.next<=d:e.next===d);let seen={};
+function miss(q){const e=S.err.find(x=>x.q===q.q);const n={q:q.q,choix:q.choix||[],reponse:q.reponse,explication:q.explication,d:iso(),r:0,next:add(iso(),1)};e?Object.assign(e,n):S.err.push(n);save('err')}
+function grade(e,ok){if(!ok){miss(e);return}S.story.pts=(S.story.pts||0)+2;save('story');e.r++;if(e.r>=J.length)S.err.splice(S.err.indexOf(e),1);else{const n=add(e.d,J[e.r]);e.next=n>iso()?n:add(iso(),1)}save('err')}
+let draft={t:'',m:0,ch:'',text:'',learn:true},reading=null,gen={c:'',type:'QCM',part:0},cur=0,res={},reward=null;const CH=60000;
+const path=(id,n)=>`data/users/${uid}/txt/c/${id}_${n}`;
+async function putTxt(id,text){for(let n=0;n*CH<text.length;n++){const v=text.slice(n*CH,(n+1)*CH);if(db)await db.doc(path(id,n)).set({v});else localStorage.setItem(`hyp_txt_${id}_${n}`,v)}}
+async function getTxt(c){let t='';for(let n=0;n*CH<c.len;n++)t+=db?(await db.doc(path(c.id,n)).get()).data().v:localStorage.getItem(`hyp_txt_${c.id}_${n}`);return t}
+async function addCourse(){const d={...draft};if(!d.t.trim()||!d.text.trim()){busy='Il faut un titre et le texte du cours.';render();return}if(running)return;running=true;busy='Enregistrement du cours…';render();
+ try{const id=Date.now().toString(36),name=d.ch.trim()||d.t.trim();await putTxt(id,d.text);let ch=S.ctl[d.m].ch.find(c=>c.n===name);if(!ch){ch={n:name,ok:false,j:'',r:[]};S.ctl[d.m].ch.push(ch)}if(d.learn&&!ch.j)ch.j=iso();S.cours.push({id,t:d.t.trim(),m:d.m,ch:name,d:iso(),len:d.text.length});save('cours');save('ctl');draft={t:'',m:0,ch:'',text:'',learn:true};busy='Cours rangé dans ta bibliothèque.'}catch(e){busy='Le cours n’a pas pu être enregistré. Réessaie.'}running=false;render()}
+async function openCourse(id){const c=S.cours.find(c=>c.id===id);tab=15;reading={c,text:'Ouverture…',page:0};render();try{reading.text=await getTxt(c)}catch(e){reading.text='Ce cours n’a pas pu être chargé.'}render()}
+function start(s){S.ex.q=s.q;S.ex.id=s.id||s.t+s.d;pick={};show={};res={};cur=0;reward=null;save('ex')}
+function notify(title,text,more=''){document.querySelector('#pop')?.remove();const d=document.createElement('div');d.id='pop';d.setAttribute?.('role','dialog');d.innerHTML=`<div><i>✦</i><h3>${E(title)}</h3><p><b>${E(text)}</b></p><p>${E(more)}</p><button class="go">Continuer</button></div>`;d.onclick=e=>{if(e.target===d||e.target.closest('button'))d.remove()};document.body.appendChild(d)}
+function finish(){const n=S.ex.q.length,ok=Object.values(res).filter(Boolean).length,k=(S.ex.id||'x')+iso(),got=S.story.got??={},before=open_(),gain=got[k]?0:ok*2+(ok===n?10:0);if(gain){got[k]=1;S.story.pts=(S.story.pts||0)+gain;save('story')}reward={ok,n,gain,seal:open_()>before};notify(ok===n?'Optime ! Sans-faute':'Euge ! Série terminée',gain?`Vous gagnez ${gain} deniers`:'Série déjà récompensée aujourd’hui',`${ok} bonne(s) réponse(s) sur ${n}.${reward.seal?' Un sceau se brise : nouveau chapitre !':''}`)}
+const sel=(a,v,list)=>`<select data-a="${a}">${list.map(([k,l])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${E(l)}</option>`).join('')}</select>`;
+function player(){if(reward)return `<div class="box arch"><h3>${reward.ok===reward.n?'Optime ! Sans-faute.':'Euge ! Série terminée.'}</h3><p>${reward.ok} sur ${reward.n}</p><p><b>${reward.gain?`Tu remportes ${reward.gain} deniers.`:'Cette série a déjà été récompensée aujourd’hui.'}</b></p>${reward.seal?`<p>Un sceau se brise : un nouveau chapitre t’attend. ${btn('tab','Lire',13,'go')}</p>`:''}<small>${need()}</small><div class="row">${btn('again','Refaire')}${btn('quit','Terminer')}</div></div>`;
+ const q=S.ex.q[cur];if(!q)return'';const c=q.choix||[],done=c.length?pick[cur]!=null:res[cur]!=null;
+ return `<div class="box qcard"><small>Question ${cur+1} sur ${S.ex.q.length}</small><progress value="${cur}" max="${S.ex.q.length}"></progress><p><b>${E(q.q)}</b></p>${c.map((x,k)=>`<div class="row">${btn('pick',E(x),k,pick[cur]===k?'on':'')}</div>`).join('')}${!c.length&&!show[cur]?`<textarea placeholder="Ta réponse"></textarea>${btn('show','Voir la correction')}`:''}${done||show[cur]?`<p>${c.length?(res[cur]?'Juste. ':'Pas encore : ajoutée à tes erreurs. '):''}<b>Réponse : ${E(q.reponse)}</b><br>${E(q.explication)}</p>`:''}${!c.length&&show[cur]&&!done?`<div class="row">${btn('right','J’avais juste')}${btn('wrong','Je me suis trompée')}</div>`:''}${done?btn('nextq',cur+1<S.ex.q.length?'Question suivante':'Voir mon résultat','','go'):''}</div>`}
+function library(list){return list.map(s=>{const n=S.lib.indexOf(s);return `<div class="row"><span class="g">${E(s.t)}<br><small>${s.type} du ${fr(s.d)}</small></span>${btn('open','Faire',n,'go')}${btn('dellib','×',n)}</div>`}).join('')}
+const LAT=['Atrium','Examina','Kalendarium','Tempus','Exercitia','Sententiae','Commentarii','Magister','Fides','Corpus','Lectio','Curriculum','Imagines','Arcana','Errata','Bibliotheca','Ludus'];
+let sport={k:'Renforcement',m:'',v:''},book={t:'',a:'',p:''};
+function render(){let qm=$('#qm')||(document.body.insertAdjacentHTML('beforeend','<div id="qm"></div>'),$('#qm'));qm.innerHTML=(S.ex.q.length||reward)?`<div class="qbox"><button class="qx" data-a="quit" data-x="0" aria-label="Fermer">✕</button>${player()}</div>`:'';$('#roma').textContent=roma(new Date);$('#nav').innerHTML=[0,13,4,2,3,5,6,8,9,10,11,12].map(n=>btn('tab',tabs[n],n,n===tab?'on':'')).join('');if(ready){decor();$('#view').innerHTML=`<h2>${LAT[tab]}</h2><p><b>${EPI[tab][0]}</b><br><small>${EPI[tab][1]} · ${tabs[tab]}</small></p>`+V[tab]();tick()}}
+function tick(){let l=T.end?Math.round((T.end-Date.now())/1000):T.left||(T.pause?S.chrono.p:S.chrono.w)*60;if(T.end&&l<=0){if(!T.pause){S.story.c++;save('story')}T.pause=!T.pause;l=(T.pause?S.chrono.p:S.chrono.w)*60;T.end=Date.now()+l*1000}const el=$('#clock');if(el){el.textContent=String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0');$('#phase').textContent=T.pause?'Pause : lève-toi, bois de l’eau.':'Travail : un seul objectif à la fois.'}}
+let running=false,part=0;const MAX=200000;
+const ERR={not_granted:'Tu as refusé l’accès à Claude : recharge la page puis accepte.',rate_limited:'Limite d’utilisation de Claude atteinte. Réessaie plus tard.',invalid_json:'La réponse était mal formée. Clique encore sur Générer.',prompt_too_large:'Ce texte est trop long. Garde un seul chapitre.',session_expired:'Reconnecte-toi à Claude, puis réessaie.'};
+async function ai(label,fn){if(running)return;running=true;busy=label;render();try{const s=await window.claude?.use('sample');if(!s)throw{code:'indisponible'};await fn(s);busy=''}catch(e){busy=ERR[e?.code]||`L’assistante n’a pas pu répondre (${e?.code||'erreur'}). Réessaie dans un moment.`}running=false;render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.a)return;const a=b.dataset.a,x=b.dataset.x,[i,k]=x.split(',').map(Number),val=id=>$('#'+id)?.value.trim();
+ if(a==='tab'){tab=+x;busy='';day=iso()}
+ if(!ready){render();return}
+ if(a==='day')day=x;
+ if(a==='part')part=+x;
+ if(a==='skin'){S.skin=x;save('skin')}
+ if(a==='prev'||a==='next'){const n=MOIS.indexOf(mo)+(a==='next'?1:-1);if(MOIS[n]){mo=MOIS[n];day=mo+'-01'}}
+ if(a==='g-up'&&RUN)RUN.lane=Math.max(0,RUN.lane-1);
+ if(a==='g-down'&&RUN)RUN.lane=Math.min(2,RUN.lane+1);
+ if(a==='g-start')startRun();
+ if(a==='spine'){const t=TITLES[+x];const bk=(S.story.books||{})[t];if(!bk){SHELF_MSG='« '+t+' » n’est pas encore disponible : importe son fichier .json.'}else{switchBook(t);S.story.view='read';SHELF_MSG='';busy=''}}
+ if(a==='unimopen'){UNMODE=!UNMODE;busy=UNMODE?'Clique sur le roman à retirer.':''}
+ if(a==='spine'&&UNMODE){const t=TITLES[+x];UNMODE=false;S.story.view='shelf';if(t&&t!=='Ce qui bat encore'&&(S.story.books||{})[t]){openConfirm(t);return}busy='Ce roman ne peut pas être retiré.';render();return}
+ if(a==='unimport'){const t=TITLES[+x];if(t&&t!=='Ce qui bat encore'&&S.story.books&&S.story.books[t]){delete S.story.books[t];if((S.story.cur||'Ce qui bat encore')===t)switchBook('Ce qui bat encore');S.story.view='shelf';save('story');busy='« '+t+' » a été retiré. La tranche est de nouveau vide.'}}
+ if(a==='backshelf'){S.story.view='shelf';save('story');SHELF_MSG=''}
+ if(a==='pgb'){const B=bookState();if(+x>0&&B.canFwd)S.story.pg=B.s+2;if(+x<0&&B.canBack)S.story.pg=B.s-2;save('story')}
+ if(a==='choix'){(S.story.c2??={})[i]=k;save('story')}
+ if(a==='delph'){S.photos.splice(i,1);save('photos')}
+ if(a==='goalm'||a==='goalp'){S.foi.goal=Math.min(5,Math.max(1,(S.foi.goal||1)+(a==='goalp'?1:-1)));save('foi')}
+ if(a==='vu'){S.ctl[i].ch[k].j=iso();save('ctl')}
+ if(a==='del'){if(b.textContent==='×'){b.textContent='Supprimer ?';return}S.ctl[i].ch.splice(k,1);save('ctl')}
+ if(a==='addch'&&val('new'+i)){S.ctl[i].ch.push({n:val('new'+i),ok:false,j:'',r:[]});save('ctl')}
+ if(a==='start'){if(T.end){T.left=Math.round((T.end-Date.now())/1000);T.end=0}else{T.end=Date.now()+(T.left||(T.pause?S.chrono.p:S.chrono.w)*60)*1000}}
+ if(a==='reset')T={left:0,end:0,pause:false};
+ if(a==='addgoal'&&val('goal')){S.chrono.goals.push({t:val('goal'),ok:false});save('chrono')}
+ if(a==='delgoal'){S.chrono.goals.splice(i,1);save('chrono')}
+ if(a==='addcit'&&val('cit')){S.cit.push(val('cit'));save('cit')}
+ if(a==='pick'&&pick[cur]==null){const q=S.ex.q[cur];pick[cur]=+x;res[cur]=q.choix[+x]===q.reponse;if(!res[cur])miss(q);else if(S.ex.id==='err'){const e=S.err.find(z=>z.q===q.q);if(e)grade(e,true)}}
+ if(a==='revoir'&&S.err.length){start({id:'err',q:S.err.map(e=>({q:e.q,choix:e.choix,reponse:e.reponse,explication:e.explication}))});tab=4}
+ if(a==='show')show[cur]=1;
+ if(a==='right')res[cur]=true;
+ if(a==='wrong'){res[cur]=false;miss(S.ex.q[cur])}
+ if(a==='nextq'){if(cur+1<S.ex.q.length)cur++;else finish()}
+ if(a==='again')start({q:S.ex.q,id:S.ex.id});
+ if(a==='quit'){S.ex.q=[];reward=null;save('ex')}
+ if(a==='open'){start(S.lib[+x]);tab=4;reading=null}
+ if(a==='dellib'){if(b.textContent==='×'){b.textContent='Supprimer ?';return}S.lib.splice(i,1);save('lib')}
+ if(a==='addsport'){(S.sport.log??=[]).push({d:iso(),...sport});sport={k:sport.k,m:'',v:''};save('sport')}
+ if(a==='delsport'){if(b.textContent==='×'){b.textContent='Supprimer ?';return}S.sport.log.splice(i,1);save('sport')}
+ if(a==='addbook'){if(!book.t.trim()){busy='Écris d’abord le titre.'}else{S.lect.books.unshift({t:book.t.trim(),a:book.a,total:+book.p||0,page:0,note:'',fin:''});book={t:'',a:'',p:''};busy='';save('lect')}}
+ if(a==='delbook'){if(b.textContent==='Retirer'){b.textContent='Confirmer le retrait';return}S.lect.books.splice(i,1);save('lect')}
+ if(a==='findbook'&&book.t.trim())return ai('Recherche du livre…',async s=>{const r=await s.json(`Cherche le livre « ${book.t} » ${book.a}. Réponds en JSON seul : {"titre":"","auteur":"","pages":0}. Pages d’une édition de poche française si possible, 0 si inconnu.`,{webSearch:true});book={t:String(r.titre||book.t),a:String(r.auteur||book.a),p:+r.pages||''}});
+ if(a==='addc')return addCourse();
+ if(a==='read')return openCourse(x);
+ if(a==='back')reading=null;
+ if(a==='pg'){const p=reading.page+ +x;if(p>=0&&p*6000<reading.text.length)reading.page=p}
+ if(a==='mkq'){gen={...gen,c:x,part:0};tab=4;reading=null;S.ex.q=[];reward=null}
+ if(a==='delc'){if(b.textContent==='×'){b.textContent='Supprimer ?';return}const c=S.cours.find(c=>c.id===x);S.cours=S.cours.filter(y=>y!==c);save('cours');for(let n=0;n*CH<c.len;n++)db?db.doc(path(c.id,n)).delete():localStorage.removeItem(`hyp_txt_${c.id}_${n}`)}
+ if(a==='epick'&&seen[S.err[i].q]==null){const e=S.err[i];seen[e.q]=k;grade(e,e.choix[k]===e.reponse)}
+ if(a==='esee')seen[S.err[i].q]=-1;
+ if(a==='eok'||a==='eko'){const e=S.err[i];seen[e.q]=-2;grade(e,a==='eok')}
+ if(a==='tab')seen={};if(a==='show')show[i]=1;
+ if(a==='gen'){const c=S.cours.find(c=>c.id===gen.c)||S.cours[0],type=gen.type;if(!c)return;return ai('Préparation des exercices… cela peut prendre une à deux minutes.',async s=>{const course=(await getTxt(c)).slice(gen.part*MAX,(gen.part+1)*MAX);const r=await s.json(`Tu es professeur de remise à niveau scientifique, pour une élève débutante. Crée un exercice de type ${type} en français à partir du cours ci-dessous uniquement. ${type==='QCM'?'8 questions, 4 choix chacune, "reponse" recopie exactement le bon choix.':type==='Quiz'?'8 questions courtes, sans choix.':'Une mise en situation suivie de 4 questions (inclus la situation dans la première question), sans choix.'} Réponds en JSON seul : {"questions":[{"q":"","choix":[],"reponse":"","explication":""}]}\n\nCOURS :\n${course}`,{cache:false});const set={id:Date.now().toString(36),cid:c.id,t:c.t,d:iso(),type,q:r.questions};S.lib.unshift(set);S.lib=S.lib.slice(0,30);save('lib');start(set)})}
+ if((a==='write'||a==='avis')&&val('entry')){const en={d:iso(),t:val('entry')};S.journal.push(en);save('journal');if(a==='avis')return ai('Elle te lit…',async s=>{const r=await s(`Tu es une confidente bienveillante et sincère. Donne ton avis honnête, en français, en tutoyant, en 150 mots maximum, sans flatter ni juger. Si le texte évoque un danger, des idées noires ou de l’automutilation, réponds avec douceur et invite à appeler le 3114 (prévention du suicide, France), le 15 ou le 112, et à en parler à un proche.\n\nJournal :\n${en.t}`);en.a=r.text;save('journal')})}
+ if(a==='delj'){if(b.textContent==='Supprimer'){b.textContent='Confirmer la suppression';return}S.journal.splice(i,1);save('journal')}
+ if(a==='send'&&val('ask')&&!running){S.chat.push({role:'user',content:val('ask')});S.chat=S.chat.slice(-13);return ai('Claude réfléchit…',async s=>{const msgs=S.chat.map(m=>({...m}));while(msgs[0].role!=='user')msgs.shift();msgs[0].content='(Réponds en français à une élève en remise à niveau scientifique sans bases : explique simplement, avec un exemple, en texte sans Markdown.)\n'+msgs[0].content;const r=await s(msgs,{cache:false});S.chat.push({role:'assistant',content:r.text});save('chat')})}
+ if(a==='clear'){S.chat=[];save('chat')}
+ render()});
+document.addEventListener('change',async e=>{const t=e.target,a=t.dataset.a,x=t.dataset.x||'',[i,k,n]=x.split(',').map(Number);if(!ready)return;
+ if(t.id==='romimp'){importRoman(t.files[0]);return}
+ if(t.id==='qimp'){const f=t.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const qs=(d.questions||[]).filter(q=>q&&q.q&&q.reponse);if(!qs.length)throw 0;const set={id:Date.now().toString(36),cid:'',t:String(d.titre||f.name.replace(/\.json$/i,'')),d:iso(),type:d.type||'QCM',q:qs.map(q=>({q:String(q.q),choix:Array.isArray(q.choix)?q.choix.map(String):[],reponse:String(q.reponse),explication:String(q.explication||'')}))};S.lib.unshift(set);S.lib=S.lib.slice(0,30);save('lib');busy=`${qs.length} questions importées : « ${set.t} ».`}catch(e){busy='Fichier non reconnu : il doit contenir des questions (voir la notice).'}render();return}
+ if(t.id==='photos'){await addPhotos([...t.files]);return}
+ if(t.id==='file'){const f=t.files[0];if(!f)return;busy='Lecture du fichier…';try{let txt='';if(/\.pdf$/i.test(f.name)){const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let j=1;j<=p.numPages;j++){busy=`Lecture de la page ${j} sur ${p.numPages}…`;if(j%10===1)render();txt+=(await(await p.getPage(j)).getTextContent()).items.map(q=>q.str).join(' ')+'\n'}}else if(/\.docx$/i.test(f.name))txt=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;else txt=await f.text();draft.text=txt;draft.t=draft.t||f.name.replace(/\.\w+$/,'');busy=txt.trim()?(txt.length>60000?'Cours importé. Vérifie le titre et la matière, puis range-le.':'Cours importé.'):'Aucun texte trouvé (PDF scanné ?).'}catch(err){busy='Fichier illisible. Colle le texte à la place.'}render();return}
+ if(!a)return;const v=t.value,c=t.checked;
+ if(a==='mois'){mo=v;day=v===iso().slice(0,7)?iso():v+'-01'}
+ if(a==='course'){draft.text=v;return}
+ if(a==='sk'){sport.k=v;return}
+ if(a==='sm'){sport.m=v;return}
+ if(a==='sv'){sport.v=v;return}
+ if(a==='nt'){book.t=v;return}
+ if(a==='na'){book.a=v;return}
+ if(a==='np'){book.p=v;return}
+ if(a==='bn'){S.lect.books[i].note=v;save('lect');return}
+ if(a==='bp'||a==='bt'){const k2=S.lect.books[i];k2[a==='bp'?'page':'total']=Math.max(0,+v||0);if(k2.total)k2.page=Math.min(k2.page,k2.total);k2.fin=k2.total&&k2.page===k2.total?k2.fin||iso():'';if(k2.fin&&!k2.paid){const before=open_();k2.paid=1;S.story.pts=(S.story.pts||0)+30;save('story');notify('Liber perfectus ! Livre terminé','Vous gagnez 30 deniers',`« ${k2.t} » rejoint tes livres lus.${open_()>before?' Un sceau se brise : nouveau chapitre !':''}`)}save('lect')}
+ if(a==='dt'){draft.t=v;return}
+ if(a==='dc'){draft.ch=v;return}
+ if(a==='dl'){draft.learn=c;return}
+ if(a==='dm'){draft.m=+v;draft.ch=''}
+ if(a==='gc'){gen.c=v;gen.part=0}
+ if(a==='gt')gen.type=v;
+ if(a==='gp')gen.part=+v;
+ if(a==='note'){S.foi.note=v;save('foi');return}
+ if(a==='livre'){S.lect.livre=v;save('lect');return}
+ if(a==='pr'){((S.foi.p??={})[iso()]??={})[i]=c;save('foi')}
+ if(a==='step'){(S.foi.steps??={})[i]=c;save('foi')}
+ if(a==='exam'){S.ctl[i].exam=v;save('ctl')}
+ if(a==='ok'){S.ctl[i].ch[k].ok=c;save('ctl')}
+ if(a==='rev'){S.ctl[i].ch[k].r.push(n);save('ctl')}
+ if(a==='bloc'){const b=schedule(day).find(b=>day+b[0]===x);if(c&&b&&!/^(Pause|Petit|Déjeuner|Dîner|Sport|Lecture|Anglais)/.test(b[2]))S.story.w[x]=1;else delete S.story.w[x];save('story');S.plan.done[x]=c;save('plan')}
+ if(a==='cours'){(S.plan.cours[i]??=[])[k]=v;save('plan')}
+ if(a==='w'||a==='p'){S.chrono[a]=Math.max(1,+v||1);save('chrono')}
+ if(a==='goal'){S.chrono.goals[i].ok=c;save('chrono')}
+ if(a==='daily'){const[key,num]=x.split(',');(S[key][iso()]??={})[num]=c;save(key)}
+ if(a==='read'){(S.lect.d[iso()]??={})[i]=c;save('lect')}
+ render()});
+
+/* ===== Roman : livre ouvert, pages qui tournent ===== */
+function fallbackPages(){const out=[];ST.forEach((c,n)=>{const s=c[1].split(/(?<=\.)\s+/);let cur='',arr=[];for(const x of s){if(cur&&(cur+' '+x).split(' ').length>42){arr.push(cur);cur=x}else cur=cur?cur+' '+x:x}if(cur)arr.push(cur);arr.forEach((t,k)=>out.push({n,t,first:k===0,last:k===arr.length-1}))});return out}
+function bookState(){const P=pagesOf(),s=Math.min(Math.max(0,S.story.pg||0),P.length-1)&~1,open=i=>!!P[i]&&P[i].n<open_(),pending=i=>!!P[i]&&P[i].last&&!!ST[P[i].n][2]&&S.story.c2?.[P[i].n]==null;
+ const canFwd=s+2<P.length&&open(s+2)&&!pending(s)&&!pending(s+1),canBack=s>0;
+ let why='';if(pending(s)||pending(s+1))why='Fais ton choix au bas de la page pour pouvoir tourner.';else if(s+2>=P.length)why='Fin du tome I pour l’instant.';else if(!open(s+2))why='Chapitre verrouillé : '+need();
+ return {P,s,open,pending,canFwd,canBack,why}}
+function pageHTML(i,B){const p=B.P[i];if(!p)return '<p class="pend">— fin du livre —</p>';
+ if(!B.open(i))return `<div class="lock"><b>Page verrouillée</b><p>${E(need())}</p></div>`;
+ const c=ST[p.n];let html=(p.first?ORN(p.n)+`<h4>Chapitre ${p.n+1} · ${E(c[0])}</h4>`:'')+`<p class="pg${p.first?' drop':''}">${E(p.t)}</p>`;
+ if(p.last&&c[2]){const k=S.story.c2?.[p.n];html+=k==null?`<div class="choices"><small>Ton choix</small>${c[2].map((o,q)=>btn('choix',E(o),p.n+','+q,'go')).join('')}</div>`:`<p class="pg outcome"><i>${E(c[3][k])}</i></p>`}
+ return html}
+function romanView(){const B=bookState(),pct=Math.round(100*(B.P.filter((_,i)=>B.open(i)).length)/B.P.length);
+ return `<div class="tome"><small>Ce qui bat encore</small><small>${S.story.c2?Object.keys(S.story.c2).length:0} choix faits · ${pct}% débloqué</small></div>
+ <div class="book"><div class="spread t${(B.P[B.s]?.n??0)%4}"><div class="leaf l">${pageHTML(B.s,B)}<span class="folio">${B.s+1}</span></div><div class="leaf r">${pageHTML(B.s+1,B)}<span class="folio">${B.s+2<=B.P.length?B.s+2:''}</span></div></div></div>
+ <div class="turnbar"><button class="seal" data-a="pgb" data-x="-1" aria-label="Page précédente" ${B.canBack?'':'disabled'}>‹</button><span class="why">${E(B.why)}</span><button class="seal" data-a="pgb" data-x="1" aria-label="Page suivante" ${B.canFwd?'':'disabled'}>›</button></div>`}
+
+
+/* ===== pagination mesurée : chaque page est remplie jusqu'en bas ===== */
+let PAGE_CACHE=null,lastKey='';
+function pagesOf(){return PAGE_CACHE||fallbackPages()}
+function fitPages(){const leaf=document.querySelector('#view .leaf.l');if(!leaf)return null;
+ const cs=getComputedStyle(leaf),pt=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),pl=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+ const W=leaf.clientWidth-pl,H=leaf.clientHeight-pt,pc=document.querySelector('#view .leaf .pg')||leaf,pcs=getComputedStyle(pc),fs=parseFloat(pcs.fontSize);
+ if(!(W>50&&H>50))return null;
+ const probe=document.createElement('div');probe.style.cssText=`position:absolute;visibility:hidden;left:-9999px;top:0;width:${W}px;font-family:${pcs.fontFamily};font-size:${pcs.fontSize};line-height:${pcs.lineHeight};text-align:left;`;document.body.appendChild(probe);
+ const fits=(txt,res)=>{probe.innerHTML=`<p style="margin:0 0 .6em">${E(txt)}</p>`;return probe.offsetHeight+res<=H};
+ const out=[];
+ ST.forEach((c,n)=>{const words=c[1].split(/\s+/);let i=0,first=true;const chRes=c[2]?c[2].length*2.8*fs+2*fs:0;
+  while(i<words.length){let lo=1,hi=words.length-i,best=1;
+   while(lo<=hi){const m=(lo+hi)>>1,end=i+m,res=(first?4.4*fs:0)+(end>=words.length?chRes:0);if(fits(words.slice(i,end).join(' '),res)){best=m;lo=m+1}else hi=m-1}
+   out.push({n,t:words.slice(i,i+best).join(' '),first,last:i+best>=words.length});i+=best;first=false}});
+ probe.remove();return out}
+function refit(){const leaf=document.querySelector('#view .leaf.l');if(!leaf)return;const key=[leaf.clientWidth,leaf.clientHeight].join('x');if(key===lastKey)return;lastKey=key;const P=fitPages();if(P){PAGE_CACHE=P;render()}}
+addEventListener('resize',()=>{if(tab===13){lastKey='';render()}});
+
+/* ===== Bibliothèque : étagères de livres, le livre ouvert s'ouvre depuis une tranche ===== */
+const SHELF=[['Ce qui bat encore','feat','#5e1220'],['Le Registre des Silences','blink','#1d3566'],['Sous la coupole','','#2f4a33'],['Anatomistes','','#3b2a1a'],['Cendres','','#22202a'],['Lord Ashby','','#4a2a12'],['Lettres','','#1f2b3f'],['Simples','','#2d4030'],['Holyrood','','#3d1820'],['Toits de Leith','','#1e2a44'],['Dernier Cours','','#4b3a1e'],['Mémoires','','#2a2530'],['Ars moriendi','','#5c3a20'],['Heures bleues','','#1b3046'],['Q.E.D.','','#3a1c1c'],['Saint Giles','','#2b3a2b'],['Carnets','','#46301a'],['Gravures','','#2a1f33'],['Le Pupitre vide','','#1e1e1e'],['Traité des Ombres','','#3f2a2a']];
+let SHELF_MSG='';
+function shelfView(){const rows=[SHELF.slice(0,10),SHELF.slice(10,20)];
+ const spine=(s,i)=>{const feat=s[1]==='feat',w=feat?54:24+((i*13)%14),ht=feat?230:150+((i*37)%60);
+  return `<button class="spine ${has?'':'empty'} ${isCur?'cur':''}" data-a="spine" data-x="${i}" style="width:${w}px;height:${ht}px;background:linear-gradient(90deg,#0006,${s[2]} 18%,${s[2]} 82%,#0008)" aria-label="${E(s[0])}"><span>${E(s[0])}</span></button>`};
+ return `<p class="shelfnote"><i>Une bibliothèque de tranches. Ton livre ouvert est « Ce qui bat encore ». Les autres attendent.</i></p>`+rows.map((r,ri)=>`<div class="shelf">${r.map((s,k)=>spine(s,ri*10+k)).join('')}</div>`).join('')+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'')}
+V[13]=()=>S.story.view==='read'?`<div class="row" style="justify-content:center">${btn('backshelf','‹ Retour à la bibliothèque')}</div>`+romanView():shelfView();
+const _render=render;render=function(){_render();if(tab===13&&ready)requestAnimationFrame(refit)};
+
+const RM=['I','II','III','IV','V','VI','VII','VIII'];
+function ORN(n){return `<svg class="orn" viewBox="0 0 220 56" aria-hidden="true"><g fill="none" stroke="#7a1420" stroke-width="1.4" stroke-linecap="round"><path d="M8 28H78"/><path d="M142 28H212"/><path d="M78 28c10-14 20-14 32 0c12 14 22 14 32 0"/><circle cx="110" cy="28" r="17"/><circle cx="110" cy="28" r="11" stroke-width=".7"/></g><path d="M110 4l3 5-3 5-3-5z M110 42l3-5-3-5-3 5z" fill="#7a1420"/><text x="110" y="33" text-anchor="middle" font-family="Cinzel,serif" font-size="13" font-weight="600" fill="#22365f">${RM[n]||n+1}</text></svg>`}
+
+/* Chrono : fenêtre flottante quand on change d'onglet */
+function miniShow(l){let m=$('#mini');if(!m){m=document.createElement('div');m.id='mini';m.innerHTML='<small id="mt"></small><b id="mc"></b>';document.body.appendChild(m);
+ let dx=0,dy=0,drag=false,moved=false;
+ m.onpointerdown=e=>{drag=true;moved=false;dx=e.clientX-m.offsetLeft;dy=e.clientY-m.offsetTop;m.setPointerCapture(e.pointerId)};
+ m.onpointermove=e=>{if(!drag)return;moved=true;m.style.left=(e.clientX-dx)+'px';m.style.top=(e.clientY-dy)+'px';m.style.right='auto';m.style.bottom='auto'};
+ m.onpointerup=()=>{drag=false};
+ m.onclick=()=>{if(!moved){tab=3;render()}}}
+ const on=T.end&&tab!==3&&ready;m.style.display=on?'block':'none';
+ if(on){$('#mc').textContent=String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0');$('#mt').textContent=(T.pause?'Pause':'Travail')+' · touche pour revenir'}}
+setInterval(()=>{const l=T.end?Math.round((T.end-Date.now())/1000):T.left||(T.pause?S.chrono.p:S.chrono.w)*60;miniShow(Math.max(0,l))},500);
+
+const _prog=V[11];V[11]=()=>V[1]()+'<h2>Programme</h2>'+_prog();
+const _qcm=V[4];V[4]=()=>{const e=S.err;return `<div class="box"><h3>Erreurs à revoir</h3><p>${e.length} question(s) dans ton cahier, ${dueErr(iso()).length} à revoir aujourd’hui.</p><div class="row">${btn('revoir','Revoir mes erreurs',0,'go')}</div></div>`+_qcm()};
+V[16]=gameTab;
+/* ===== Jeux : course de la bibliothèque ===== */
+let RUN=null,RAF=0,FLASH='';
+const qPool=()=>S.lib.flatMap(s=>(s.q||[]).filter(q=>q.choix&&q.choix.length>=2));
+function gameTab(){const n=qPool().length;return `<div class="box arch"><h3>La course de la bibliothèque</h3><p>Des portes s’ouvrent devant toi, chacune avec une réponse. Passe par la bonne. Une mauvaise porte te coûte une vie, et la question rejoint tes erreurs. Chaque bonne porte rapporte 2 deniers.</p>${n?'':'<p><i>Génère d’abord un QCM dans Exercices : ses questions deviendront les portes.</i></p>'}<canvas id="cv" width="800" height="320" style="width:100%;max-width:820px;height:auto;border:1px solid #a8895a;background:#0b1426;display:block;margin:10px auto"></canvas><div class="row" style="justify-content:center;gap:14px">${btn('g-up','▲','','seal')}${btn('g-start',RUN&&!RUN.done?'Recommencer':'Commencer','','go')}${btn('g-down','▼','','seal')}</div><small id="gs">${RUN?`Vies ${RUN.lives} · Bonnes portes ${RUN.ok} · ${RUN.gain} deniers`:'Flèches du clavier ou boutons ▲ ▼'}</small></div>`}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function gateNext(){const R=RUN,pool=R.qs;const q=pool[R.i%pool.length];R.i++;
+ const others=q.choix.filter(c=>c!==q.reponse);const pads=pool.flatMap(z=>z.choix||[]).filter(c=>c!==q.reponse&&!others.includes(c));
+ const opts=[q.reponse,...others.slice(0,2)];while(opts.length<3)opts.push(pads.shift()||'—');
+ R.gate={q,opts:shuffle(opts).slice(0,3),x:820,passed:false};R.gate.good=R.gate.opts.indexOf(q.reponse)}
+function startRun(){const qs=shuffle(qPool());if(!qs.length)return;RUN={qs,i:0,lane:1,lives:3,ok:0,gain:0,done:false,last:0};gateNext();cancelAnimationFrame(RAF);RAF=requestAnimationFrame(loop)}
+function finishRun(){const R=RUN;R.done=true;notify(R.ok?'Course terminée':'La course est finie',`${R.gain} deniers gagnés`,`${R.ok} bonne(s) porte(s). ${R.lives?'':'Plus de vies.'}`);render()}
+function drawRun(c){const g=c.getContext('2d'),W=c.width,H=c.height,R=RUN;g.clearRect(0,0,W,H);
+ g.fillStyle='#0b1426';g.fillRect(0,0,W,H);
+ for(let k=0;k<3;k++){const y=60+k*100;g.strokeStyle='#a8895a44';g.setLineDash([10,8]);g.beginPath();g.moveTo(0,y+40);g.lineTo(W,y+40);g.stroke();g.setLineDash([])}
+ g.fillStyle='#5a4a2e';g.fillRect(0,H-22,W,22);
+ const G=R.gate;if(G){g.fillStyle='#22365f';g.fillRect(G.x-6,20,12,H-40);
+  G.opts.forEach((o,k)=>{const y=60+k*100;g.fillStyle='rgba(34,54,95,.85)';g.strokeStyle='#d3a84f';g.lineWidth=2;const bw=260,bx=G.x+12;g.fillRect(bx,y,bw,80);g.strokeRect(bx,y,bw,80);
+   g.fillStyle='#f3e6c4';g.font='600 17px EB Garamond, Georgia, serif';const t=o.length>44?o.slice(0,43)+'…':o;g.fillText(t,bx+12,y+46)})}
+ const py=60+R.lane*100+40;g.fillStyle='#d3a84f';g.beginPath();g.arc(120,py-26,13,0,7);g.fill();g.fillRect(110,py-12,20,36);
+ g.fillStyle='#f3d98b';g.font='700 22px Cinzel, serif';g.fillText('♥ '.repeat(R.lives).trim()||'—',20,34);
+ if(FLASH){g.fillStyle=FLASH==='ok'?'rgba(120,200,140,.18)':'rgba(200,80,90,.22)';g.fillRect(0,0,W,H)}}
+function loop(ts){const R=RUN,c=$('#cv');if(!R||R.done||!c){RAF=0;return}
+ const dt=R.last?Math.min(50,ts-R.last):16;R.last=ts;const sp=0.16+R.ok*0.012;const G=R.gate;G.x-=sp*dt;
+ if(!G.passed&&G.x<=130){G.passed=true;if(R.lane===G.good){R.ok++;R.gain+=2;S.story.pts=(S.story.pts||0)+2;save('story');FLASH='ok'}else{R.lives--;FLASH='ko';miss(G.q)}setTimeout(()=>FLASH='',220)}
+ if(G.x<-260){if(R.lives<=0){finishRun();return}gateNext()}
+ drawRun(c);const s=$('#gs');if(s)s.textContent=`Vies ${R.lives} · Bonnes portes ${R.ok} · ${R.gain} deniers`;
+ RAF=requestAnimationFrame(loop)}
+document.addEventListener('keydown',e=>{if(!RUN||RUN.done)return;if(e.key==='ArrowUp')RUN.lane=Math.max(0,RUN.lane-1);if(e.key==='ArrowDown')RUN.lane=Math.min(2,RUN.lane+1)});
+
+
+function bannerBottom(){const b=document.querySelector('#banner img');if(!b)return 0;let y=0,el=b;while(el&&el!==document.body){y+=el.offsetTop;el=el.offsetParent}return y+b.offsetHeight}
+function fixSides(){const wide=innerWidth>=900,t=bannerBottom(),H=Math.max(innerHeight,document.body.scrollHeight)-t;document.querySelectorAll('.blog > .side').forEach(s=>{if(!wide){s.style.removeProperty('top');s.style.removeProperty('height');s.style.removeProperty('bottom');return}s.style.setProperty('top',t+'px','important');s.style.setProperty('bottom','auto','important');s.style.setProperty('height',H+'px','important')});
+ ['fl','fr2'].forEach(id=>{const f=document.getElementById(id);if(f){f.style.setProperty('top',t+'px','important');f.style.setProperty('bottom','auto','important');f.style.setProperty('height',H+'px','important')}})}
+setInterval(fixSides,400);addEventListener('resize',fixSides);
+setInterval(tick,500);render();gate();
+let FS_BOUND=false;
+function fixSides(){const cols=document.querySelectorAll('.blog > .side,#fl,#fr2');
+ if(innerWidth<900){cols.forEach(e=>{e.style.removeProperty('top');e.style.removeProperty('height')});return}
+ const b=document.querySelector('#banner img');const r=b?b.getBoundingClientRect().bottom:0;const t=Math.max(0,Math.min(innerHeight,r));
+ cols.forEach(e=>{e.style.setProperty('top',t+'px','important');e.style.setProperty('height',(innerHeight-t)+'px','important')});
+ if(!FS_BOUND){FS_BOUND=true;addEventListener('scroll',fixSides,{passive:true})}}
+fixSides();
+
+/* ===== Bibliothèque v2 : meuble en bois, tranches calées, titres ajustés, sans défilement ===== */
+SHELF.push(...[['Lettres de Holyrood','','#3d2a1c'],['Le Cabinet des Ombres','','#27212f'],['Les Heures de Greyfriars','','#40261a'],['Ossements et vélin','','#1f3a3a'],['Journal de Mme Ashby','','#4a1d2a'],['Une thèse sur le sang','','#2e3426'],['Le vitrail brisé','','#1c2740'],['Dissection d’un hiver','','#3a2b14'],['Le bal des anatomistes','','#2a1620'],['Cendres de Leith','','#363a46'],['Traité des passions','','#4d2e12'],['Le dernier feuillet','','#291d2b'],['Veillée à Canongate','','#1d2b22'],['Lanternes de Princes St','','#3e1a1a'],['Vers le Nord','','#24324a'],['Éloge de la lenteur','','#43361e'],['Le sceau des vaincus','','#2b1f1a'],['Manuscrit de Rosslyn','','#1e2a33']]);
+function shelfView(){
+ const cur=S.story.reading||'Ce qui bat encore';
+ const spine=(s,i)=>{const feat=s[1]==='feat',ht=feat?250:200+((i*41)%60),w=feat?56:34+((i*17)%14);
+  const len=s[0].length,fs=Math.max(10,Math.min(15,(ht-40)/(Math.ceil(len/2)*0.62)));
+  return `<button class="spine ${s[1]}" data-a="spine" data-x="${i}" style="flex:${w} 1 0;height:${ht}px;background:linear-gradient(90deg,#0007,${s[2]} 14%,${s[2]} 86%,#0009)" title="${E(s[0])}"><span style="font-size:${fs.toFixed(1)}px;height:${ht-44}px">${E(s[0])}</span></button>`};
+ const bays=[0,1,2,3].map(r=>{const items=SHELF.slice(r*Math.ceil(SHELF.length/4),(r+1)*Math.ceil(SHELF.length/4));return `<div class="bay"><div class="books">${items.map((s,k)=>spine(s,r*Math.ceil(SHELF.length/4)+k)).join('')}</div><div class="board"></div></div>`}).join('');
+ return `<p class="shelfnote">Lecture en cours : <b>${E(cur)}</b></p><div class="cab"><div class="crown"></div>${bays}</div>`+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'')}
+
+/* ===== Bibliothèque v3 : meuble large, peu d'étages, objets décoratifs ===== */
+function shelfView(){
+ const cur=S.story.reading||'Ce qui bat encore';
+ const spine=(s,i)=>{const feat=s[1]==='feat',ht=feat?260:210+((i*41)%56),w=feat?58:36+((i*17)%14);
+  const len=s[0].length,fs=Math.max(10,Math.min(15,(ht-44)/(Math.ceil(len/2)*0.62)));
+  return `<button class="spine ${s[1]}" data-a="spine" data-x="${i}" style="flex:${w} 1 0;height:${ht}px;background:linear-gradient(90deg,#0007,${s[2]} 14%,${s[2]} 86%,#0009)" title="${E(s[0])}"><span style="font-size:${fs.toFixed(1)}px;height:${ht-44}px">${E(s[0])}</span></button>`};
+ const B=SHELF.map((s,i)=>[s,i]);
+ const books=(a,b)=>B.slice(a,b).map(([s,i])=>spine(s,i)).join('');
+ const candle='<div class="deco candle"><svg viewBox="0 0 40 120" width="40" height="120"><ellipse cx="20" cy="116" rx="16" ry="4" fill="#8a6428"/><path d="M8 116h24l-4-8H12z" fill="#c9a25a"/><rect x="16" y="60" width="8" height="48" fill="#8a6428"/><rect x="15" y="20" width="10" height="42" rx="2" fill="#efe3c4" stroke="#b9a77c" stroke-width=".6"/><path d="M15 38q2 6 0 10M25 30q-2 5 0 9" stroke="#e8dab4" stroke-width="1.4" fill="none"/><path d="M20 4q6 10 0 16q-6-6 0-16z" fill="#f7c35a"/><path d="M20 10q3 6 0 10q-3-4 0-10z" fill="#fff4c8"/></svg></div>';
+ const frame='<div class="deco frame"><span><svg viewBox="0 0 60 80" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><defs><linearGradient id="fsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2e"/><stop offset="1" stop-color="#2d3f5e"/></linearGradient></defs><rect width="60" height="80" fill="url(#fsk)"/><circle cx="44" cy="18" r="8" fill="#eadfb8" opacity=".9"/><circle cx="41" cy="16" r="1.4" fill="#c9bfa0"/><circle cx="8" cy="10" r=".7" fill="#eadfb8"/><circle cx="16" cy="22" r=".6" fill="#eadfb8"/><circle cx="52" cy="34" r=".6" fill="#eadfb8"/><path d="M0 58Q14 46 28 56T60 50V80H0Z" fill="#1c2630"/><path d="M22 60V34h8v26zM20 34l4-14 4 14z" fill="#0c1218"/><rect x="25" y="40" width="2" height="3" fill="#e9c56b"/><path d="M0 70Q20 62 40 70T60 66V80H0Z" fill="#0b0f16"/><path d="M4 74l10-6" stroke="#c9a25a" stroke-width=".6"/></svg></span></div>';
+ const globe='<div class="deco globe"><svg viewBox="0 0 60 80" width="46" height="62"><circle cx="30" cy="28" r="22" fill="none" stroke="#c9a25a" stroke-width="2"/><ellipse cx="30" cy="28" rx="10" ry="22" fill="none" stroke="#c9a25a" stroke-width="1.2"/><path d="M8 28h44M30 6v44" stroke="#c9a25a" stroke-width="1.2"/><rect x="22" y="50" width="16" height="6" fill="#8a6428"/><rect x="14" y="56" width="32" height="6" fill="#8a6428"/></svg></div>';
+ return `<p class="shelfnote">Lecture en cours : <b>${E(cur)}</b></p>
+ <div class="cab"><div class="crown"><span></span></div>
+  <div class="bay"><div class="books">${books(0,13)}</div><div class="deco vase"><svg viewBox="0 0 40 74" width="40" height="74"><defs><linearGradient id="vgr" x1="0" x2="1"><stop offset="0" stop-color="#1f5a52"/><stop offset=".5" stop-color="#6cc2b2"/><stop offset="1" stop-color="#133a36"/></linearGradient></defs><path d="M14 2h12v5H14z" fill="#2f6f66"/><path d="M12 7h16c1 4 4 8 6 14c3 9 1 18-4 26c-3 5-4 9-4 14H14c0-5-1-9-4-14c-5-8-7-17-4-26c2-6 5-10 6-14z" fill="url(#vgr)" stroke="#0d2b27"/><path d="M11 30c6 4 12 4 18 0M10 46c7 4 13 4 20 0" fill="none" stroke="#c9a25a"/><path d="M14 58l3 8M26 58l-3 8" stroke="#133a36" stroke-width="2"/></svg></div><div class="board"></div></div>
+  <div class="bay"><div class="books">${books(13,24)}</div>${candle}${frame}<div class="board"></div></div>
+  <div class="bay"><div class="books">${books(24,34)}</div>${globe}<div class="board"></div></div>
+  <div class="base"><div class="door"><b></b></div><div class="door"><b></b></div></div>
+ </div>`+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'');
+}
+
+/* ===== Bibliothèque v4 : deux étages, livres d'épaisseurs alternées ===== */
+function shelfView(){
+ const cur=S.story.reading||'Ce qui bat encore';
+ const W=[30,72,40,88,34,60,26,66,46,80,36,58];
+ const H=[205,250,190,240,215,180,250,200,235,190,245,210];
+ const spine=(s,i)=>{const feat=s[1]==='feat';const k=i%12;const ht=feat?250:H[k],w=feat?64:W[k];
+  const len=s[0].length,fs=Math.max(10,Math.min(15,(ht-44)/(Math.ceil(len/2)*0.62)));
+  return `<button class="spine ${s[1]}" data-a="spine" data-x="${i}" style="flex:${w} 1 0;height:${ht}px;background:linear-gradient(90deg,#0007,${s[2]} 14%,${s[2]} 86%,#0009)" title="${E(s[0])}"><span style="font-size:${fs.toFixed(1)}px;height:${ht-44}px">${E(s[0])}</span></button>`};
+ const B=SHELF.slice(0,18).map((s,i)=>[s,i]);
+ const books=(a,b)=>B.slice(a,b).map(([s,i])=>spine(s,i)).join('');
+ const candle='<div class="deco candle"><i></i></div>';
+ const frame='<div class="deco frame"><span></span></div>';
+ return `<p class="shelfnote">Lecture en cours : <b>${E(cur)}</b></p>
+ <div class="cab"><div class="crown"><span></span></div>
+  <div class="bay"><div class="books">${books(0,9)}</div><div class="deco vase"><svg viewBox="0 0 40 74" width="40" height="74"><defs><linearGradient id="vgr" x1="0" x2="1"><stop offset="0" stop-color="#1f5a52"/><stop offset=".5" stop-color="#6cc2b2"/><stop offset="1" stop-color="#133a36"/></linearGradient></defs><path d="M14 2h12v5H14z" fill="#2f6f66"/><path d="M12 7h16c1 4 4 8 6 14c3 9 1 18-4 26c-3 5-4 9-4 14H14c0-5-1-9-4-14c-5-8-7-17-4-26c2-6 5-10 6-14z" fill="url(#vgr)" stroke="#0d2b27"/><path d="M11 30c6 4 12 4 18 0M10 46c7 4 13 4 20 0" fill="none" stroke="#c9a25a"/><path d="M14 58l3 8M26 58l-3 8" stroke="#133a36" stroke-width="2"/></svg></div><div class="board"></div></div>
+  <div class="bay"><div class="books">${books(9,18)}</div>${candle}${frame}<div class="board"></div></div>
+  <div class="base"><div class="door"><b></b></div><div class="door"><b></b></div></div>
+ </div>`+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'');
+}
+
+/* ===== Bibliothèque v5 : titres découpés selon l'épaisseur de la tranche ===== */
+function splitTitle(t){const w=t.split(' ');if(w.length<2)return [t,''];let best=[t,''],score=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' ');const m=Math.max(a.length,b.length);if(m<score){score=m;best=[a,b]}}return best}
+function shelfView(){
+ const cur=S.story.reading||'Ce qui bat encore';
+ const W=[30,72,40,88,34,60,26,66,46,80,36,58];
+ const H=[205,250,190,240,215,180,250,200,235,190,245,210];
+ const spine=(s,i)=>{const feat=s[1]==='feat';const k=i%12;const ht=feat?250:H[k],w=feat?64:W[k];
+  const thin=w<=40;
+  let lines=thin?[s[0].length>12?s[0].slice(0,11)+'…':s[0]]:splitTitle(s[0]);
+  if(thin)lines=[''];
+  const longest=Math.max(...lines.map(x=>x.length),1);
+  const fs=Math.max(9,Math.min(14,(ht-50)/(longest*0.62)));
+  const inner=thin?'<em class="tl"><u class="ln" style="font-size:'+fs.toFixed(1)+'px;height:'+(ht-50)+'px"></u></em>':`<em class="tl">${lines.map(x=>`<u class="ln" style="font-size:${fs.toFixed(1)}px;height:${ht-50}px">${E(x)}</u>`).join('')}</em>`;
+  return `<button class="spine ${s[1]}" data-a="spine" data-x="${i}" style="flex:${w} 1 0;height:${ht}px;background:linear-gradient(90deg,#0007,${s[2]} 14%,${s[2]} 86%,#0009)" title="${E(s[0])}">${thin?'<em class="bands"></em>':''}${inner}</button>`};
+ const B=SHELF.slice(0,18).map((s,i)=>[s,i]);
+ const books=(a,b)=>B.slice(a,b).map(([s,i])=>spine(s,i)).join('');
+ const candle='<div class="deco candle"><i></i></div>';
+ const frame='<div class="deco frame"><span></span></div>';
+ return `<p class="shelfnote">Lecture en cours : <b>${E(cur)}</b></p>
+ <div class="cab"><div class="crown"><span></span></div>
+  <div class="bay"><div class="books">${books(0,9)}</div><div class="deco vase"><svg viewBox="0 0 40 74" width="40" height="74"><defs><linearGradient id="vgr" x1="0" x2="1"><stop offset="0" stop-color="#1f5a52"/><stop offset=".5" stop-color="#6cc2b2"/><stop offset="1" stop-color="#133a36"/></linearGradient></defs><path d="M14 2h12v5H14z" fill="#2f6f66"/><path d="M12 7h16c1 4 4 8 6 14c3 9 1 18-4 26c-3 5-4 9-4 14H14c0-5-1-9-4-14c-5-8-7-17-4-26c2-6 5-10 6-14z" fill="url(#vgr)" stroke="#0d2b27"/><path d="M11 30c6 4 12 4 18 0M10 46c7 4 13 4 20 0" fill="none" stroke="#c9a25a"/><path d="M14 58l3 8M26 58l-3 8" stroke="#133a36" stroke-width="2"/></svg></div><div class="board"></div></div>
+  <div class="bay"><div class="books">${books(9,18)}</div>${candle}${frame}<div class="board"></div></div>
+  <div class="base"><div class="door"><b></b></div><div class="door"><b></b></div></div>
+ </div>`+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'');
+}
+
+/* ===== Bibliothèque v6 : titres courts, taille et police selon la tranche ===== */
+function shelfView(){
+ const cur=S.story.reading||'Ce qui bat encore';
+ const W=[30,72,40,88,34,60,26,66,46,80,36,58];
+ const H=[205,250,190,240,215,180,250,200,235,190,245,210];
+ const FAM=['Cinzel','Cormorant Garamond','EB Garamond'];
+ const spine=(s,i)=>{const feat=s[1]==='feat';const k=i%12;const ht=feat?250:H[k],w=feat?64:W[k];
+  const px=w*2.1;const txt=s[0];const lines=txt.length<=9?[txt]:splitTitle(txt);
+  const longest=Math.max(...lines.map(x=>x.length),1);
+  const fsLen=(ht-60)/(longest*0.62),fsThick=(px-22)/(lines.length*1.5);
+  const fs=Math.max(9,Math.min(feat?17:15,fsLen,fsThick));
+  const fam=FAM[i%3];
+  const inner=`<em class="tl">${lines.map(x=>`<u class="ln" style="font-family:'${fam}',serif;font-size:${fs.toFixed(1)}px;height:${ht-60}px">${E(x)}</u>`).join('')}</em>`;
+  return `<button class="spine ${s[1]}" data-a="spine" data-x="${i}" style="flex:${w} 1 0;height:${ht}px;background:linear-gradient(90deg,#0007,${s[2]} 14%,${s[2]} 86%,#0009)" title="${E(txt)}">${inner}</button>`};
+ const B=SHELF.slice(0,18).map((s,i)=>[s,i]);
+ const books=(a,b)=>B.slice(a,b).map(([s,i])=>spine(s,i)).join('');
+ const candle='<div class="deco candle"><i></i></div>';
+ const frame='<div class="deco frame"><span></span></div>';
+ return `<p class="shelfnote">Lecture en cours : <b>${E(cur)}</b></p>
+ <div class="cab"><div class="crown"><span></span></div>
+  <div class="bay"><div class="books">${books(0,9)}</div><div class="deco vase"><svg viewBox="0 0 40 74" width="40" height="74"><defs><linearGradient id="vgr" x1="0" x2="1"><stop offset="0" stop-color="#1f5a52"/><stop offset=".5" stop-color="#6cc2b2"/><stop offset="1" stop-color="#133a36"/></linearGradient></defs><path d="M14 2h12v5H14z" fill="#2f6f66"/><path d="M12 7h16c1 4 4 8 6 14c3 9 1 18-4 26c-3 5-4 9-4 14H14c0-5-1-9-4-14c-5-8-7-17-4-26c2-6 5-10 6-14z" fill="url(#vgr)" stroke="#0d2b27"/><path d="M11 30c6 4 12 4 18 0M10 46c7 4 13 4 20 0" fill="none" stroke="#c9a25a"/><path d="M14 58l3 8M26 58l-3 8" stroke="#133a36" stroke-width="2"/></svg></div><div class="board"></div></div>
+  <div class="bay"><div class="books">${books(9,18)}</div>${candle}${frame}<div class="board"></div></div>
+  <div class="base"><div class="door"><b></b></div><div class="door"><b></b></div></div>
+ </div>`+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'');
+}
+
+/* ===== Bibliothèque v7 : titres complets, taille selon l'épaisseur, lecture de bas en haut ===== */
+const TITLES=['Ce qui bat encore','Le Registre des Silences','Sous la coupole','Les Anatomistes de Cowgate','Cendres de Waverley','Le Cabinet de Lord Ashby','Lettres de l’Ombre','Le Jardin des Simples','Une nuit à Holyrood','Sur les toits de Leith','Le Dernier Cours','Mémoires d’un bibliothécaire','Ars moriendi','Les Heures bleues','Quod erat demonstrandum','Le Sceau de Saint Giles','Carnets de Dunbar','La Salle des Gravures'];
+function shelfView(){
+ const cur=S.story.reading||'Ce qui bat encore';
+ const W=[30,72,40,88,34,60,26,66,46,80,36,58];
+ const H=[205,250,190,240,215,180,250,200,235,190,245,210];
+ const spine=(s,i)=>{const feat=s[1]==='feat';const k=i%12;const ht=feat?250:H[k],w=feat?64:W[k];const isCur=TITLES[i]===(S.story.cur||'Ce qui bat encore');const has=!!((S.story.books||{})[TITLES[i]]);
+  const t=TITLES[i]||s[0];const px=w*2.1,thin=w<=40;
+  const lines=thin||t.length<=12?[t]:splitTitle(t);
+  const longest=Math.max(...lines.map(x=>x.length),1);
+  const fsH=(ht-44)/(longest*0.8),fsW=thin?px*0.42:(px-18)/(lines.length*1.25),fsMax=feat?20:w<50?12:thin?14:18;
+  const fs=Math.max(8,Math.min(fsH,fsW,fsMax));
+  const inner=`<em class="tl">${lines.map(x=>`<u class="ln" style="font-size:${fs.toFixed(1)}px;height:${ht-44}px">${E(x)}</u>`).join('')}</em>`;
+  return `<button class="spine ${has?'':'empty'} ${isCur?'cur':''}" data-a="spine" data-x="${i}" style="flex:${w} 1 0;height:${ht}px;background:linear-gradient(90deg,#0007,${s[2]} 14%,${s[2]} 86%,#0009)" title="${E(t)}">${inner}</button>`};
+ const B=SHELF.slice(0,18).map((s,i)=>[s,i]);
+ const books=(a,b)=>B.slice(a,b).map(([s,i])=>spine(s,i)).join('');
+ const candle='<div class="deco candle"><div class="cwick"></div><div class="cflame"></div><div class="cwax"><i></i><i></i></div><div class="cholder"></div></div>';
+ const frame='<div class="deco frame"><span><svg viewBox="0 0 60 80" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="60" height="80" fill="#1b2a3e"/><path d="M0 60 Q15 42 30 56 T60 50 V80 H0Z" fill="#2a2a2e"/><circle cx="44" cy="20" r="7" fill="#e8dcb8" opacity=".85"/><path d="M0 70 Q20 62 40 70 T60 66 V80 H0Z" fill="#14161c"/><path d="M8 12 L14 6 L20 12" fill="none" stroke="#c9a25a" stroke-width=".8"/></svg></span></div>';
+ return `<p class="shelfnote">Lecture en cours : <b>${E(cur)}</b></p><div class="box romimp"><h3>Importer un roman</h3><p><small>Choisis le fichier .json d’un roman. Il sera rangé sur la tranche de même titre.</small></p><input type="file" id="romimp" accept=".json,application/json">${importedList()}</div>
+ <div class="cab"><div class="crown"><span></span></div>
+  <div class="bay"><div class="books">${books(0,9)}</div><div class="deco vase"><svg viewBox="0 0 40 74" width="40" height="74"><defs><linearGradient id="vgr" x1="0" x2="1"><stop offset="0" stop-color="#1f5a52"/><stop offset=".5" stop-color="#6cc2b2"/><stop offset="1" stop-color="#133a36"/></linearGradient></defs><path d="M14 2h12v5H14z" fill="#2f6f66"/><path d="M12 7h16c1 4 4 8 6 14c3 9 1 18-4 26c-3 5-4 9-4 14H14c0-5-1-9-4-14c-5-8-7-17-4-26c2-6 5-10 6-14z" fill="url(#vgr)" stroke="#0d2b27"/><path d="M11 30c6 4 12 4 18 0M10 46c7 4 13 4 20 0" fill="none" stroke="#c9a25a"/><path d="M14 58l3 8M26 58l-3 8" stroke="#133a36" stroke-width="2"/></svg></div><div class="board"></div></div>
+  <div class="bay"><div class="books">${books(9,18)}</div>${candle}${frame}<div class="board"></div></div>
+  <div class="base"><div class="door"><b></b></div><div class="door"><b></b></div></div>
+ </div>`+(busy?`<p class="shelfmsg">${E(busy)}</p>`:'')+(SHELF_MSG?`<p class="shelfmsg">${E(SHELF_MSG)}</p>`:'');
+}
+
+function applyBook(b){ST.length=0;b.chapitres.forEach(c=>ST.push([String(c.titre),String(c.texte),c.choix&&c.choix.length?c.choix.map(String):undefined,c.issues&&c.issues.length?c.issues.map(String):undefined]));}
+
+
+const NORM=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function switchBook(t){const cur=S.story.cur||'Ce qui bat encore';S.story.prog=S.story.prog||{};S.story.prog[cur]={pg:S.story.pg||0,c2:S.story.c2||{}};const p=S.story.prog[t]||{pg:0,c2:{}};S.story.pg=p.pg;S.story.c2=p.c2;S.story.cur=t;S.story.reading=t;applyBook(S.story.books[t])}
+async function importRoman(f){
+ if(!f){busy='Aucun fichier reçu.';render();return}
+ let d=null;try{d=JSON.parse(await f.text())}catch(e){busy='Ce fichier n’est pas un JSON lisible.';render();return}
+ if(!d||!Array.isArray(d.chapitres)||!d.chapitres.length||!d.chapitres.every(c=>c&&c.titre&&c.texte)){busy='Format non reconnu : il faut un roman au format hypatia-roman-1.';render();return}
+ const want=NORM(d.titre||'');const idx=TITLES.findIndex(t=>NORM(t)===want);
+ if(idx<0){busy='Aucune tranche ne porte le titre « '+(d.titre||'')+' ». Vérifie le titre dans le fichier.';render();return}
+ const t=TITLES[idx];
+ S.story.books=S.story.books||{};
+ S.story.books[t]={format:d.format||'hypatia-roman-1',titre:t,chapitres:d.chapitres.map(c=>({titre:String(c.titre),texte:String(c.texte),choix:Array.isArray(c.choix)?c.choix.map(String):[],issues:Array.isArray(c.issues)?c.issues.map(String):[]}))};
+ save('story');busy='« '+t+' » est rangé sur sa tranche. Clique dessus pour l’ouvrir.';render()}
+
+let UNMODE=false;
+function importedList(){const b=S.story.books||{};const ks=Object.keys(b).filter(k=>k!=='Ce qui bat encore');if(!ks.length)return '';return '<p style="margin:10px 0 0"><button data-a="unimopen" data-x="0" style="font-size:.85rem;opacity:.85">'+(UNMODE?'Annuler le retrait':'Retirer un roman importé')+'</button></p>'}
+function openConfirm(t){let o=document.getElementById('rmconf');if(o)o.remove();o=document.createElement('div');o.id='rmconf';o.innerHTML='<div class="rmbox"><p>Retirer ce roman ?</p><p><b>'+E(t)+'</b></p><p><small>La tranche redeviendra vide.</small></p><div class="row" style="justify-content:center"><button id="rmyes" class="go">Oui, retirer</button><button id="rmno">Annuler</button></div></div>';document.body.appendChild(o);
+ document.getElementById('rmno').onclick=()=>o.remove();
+ document.getElementById('rmyes').onclick=()=>{delete S.story.books[t];if((S.story.cur||'Ce qui bat encore')===t)switchBook('Ce qui bat encore');S.story.view='shelf';save('story');o.remove();busy='« '+t+' » a été retiré.';render()}}
+</script><div id="fl" class="fr"></div><div id="fr2" class="fr"></div><div id="fb"></div><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script></body></html>
